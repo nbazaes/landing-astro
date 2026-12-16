@@ -27,7 +27,7 @@ export function initThemeControls() {
       button.hidden = false;
     }
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta) meta.content = getComputedStyle(root).getPropertyValue('--color-paper').trim();
+    if (meta) meta.content = theme === 'dark' ? '#140f1d' : '#f8f6fc';
   };
   const applyPreference = () => apply(preference ?? 'dark');
 
