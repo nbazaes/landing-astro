@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#111319"/><path d="M72 86h1056M72 535h1056" stroke="#2d3139"/><g font-family="DejaVu Sans, sans-serif"><text x="72" y="150" fill="#ddb7ff" font-size="24">NB_</text><text x="72" y="280" fill="#f4f3f7" font-size="76" font-weight="700">Nicolás Bazaes</text><text x="72" y="345" fill="#a2adbd" font-size="29">Junior Fullstack Developer &amp; Sysadmin</text><text x="72" y="468" fill="#ddb7ff" font-size="27">BazPOS</text><text x="240" y="468" fill="#a2adbd" font-size="25">React / Django / Linux</text><text x="72" y="580" fill="#a2adbd" font-size="20">nbazaes.dev</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#ece4f8" />
+  <g fill="none" stroke="#c7b5e6" stroke-width="1.25" opacity="0.55">
+    <path d="M520 130 C690 60, 860 220, 1200 110" />
+    <path d="M490 175 C675 95, 865 265, 1200 155" />
+    <path d="M460 220 C660 135, 870 310, 1200 205" />
+    <path d="M440 265 C655 180, 880 355, 1200 260" />
+    <path d="M430 310 C650 230, 895 395, 1200 315" />
+    <path d="M440 355 C660 285, 915 435, 1200 375" />
+  </g>
+  <line x1="72" y1="108" x2="1128" y2="108" stroke="#cfc3e3" stroke-width="1" />
+  <line x1="72" y1="516" x2="1128" y2="516" stroke="#cfc3e3" stroke-width="1" />
+  <g font-family="Liberation Sans, DejaVu Sans, sans-serif">
+    <text x="72" y="82" fill="#21192e" font-size="30" font-weight="700" letter-spacing="-1">nb<tspan fill="#7c2ae8">_</tspan></text>
+    <text x="1128" y="80" text-anchor="end" fill="#5c526e" font-family="Liberation Mono, DejaVu Sans Mono, monospace" font-size="20">nbazaes.dev</text>
+
+    <text x="72" y="254" fill="#21192e" font-size="84" font-weight="700" letter-spacing="-2.5">Nicolás Bazaes</text>
+    <text x="72" y="314" fill="#7c2ae8" font-size="36" font-weight="700" letter-spacing="-0.8">Backend Developer</text>
+    <text x="72" y="384" fill="#3a304c" font-size="27" font-weight="400">Turning curiosity into reliable software &amp; infrastructure.</text>
+
+    <text x="72" y="474" fill="#21192e" font-size="21" font-weight="700">Linux Kernel Patch  <tspan fill="#7c2ae8">·</tspan>  BazPOS  <tspan fill="#7c2ae8">·</tspan>  AWS Cloud Foundations</text>
+  </g>
+  <g font-family="Liberation Mono, DejaVu Sans Mono, monospace">
+    <text x="72" y="564" fill="#5c526e" font-size="19">Python · Django · Linux · Docker · nginx · PostgreSQL / MariaDB</text>
+    <text x="1128" y="564" text-anchor="end" fill="#2f6f4f" font-size="18">Los Ángeles, Chile</text>
+  </g>
+</svg>

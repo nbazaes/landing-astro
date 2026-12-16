@@ -2,12 +2,16 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from './Header.astro';
 import Hero from './Hero.astro';
-import HeroWaveField from '../HeroWaveField.astro';
+import DitheringWaveShader from '../DitheringWaveShader.astro';
+import Highlights from './Highlights.astro';
 import FeaturedProject from './FeaturedProject.astro';
+import LinuxKernel from './LinuxKernel.astro';
 import Projects from './Projects.astro';
 import Stack from './Stack.astro';
+import Decisions from './Decisions.astro';
+import AboutSummary from './AboutSummary.astro';
 import Contact from './Contact.astro';
-import Icon from '../Icon.astro';
+import SiteFooter from '../SiteFooter.astro';
 import { getSiteData, ui } from '../../lib/site';
 import type { Locale } from '../../data/translations';
 interface Props {
@@ -18,36 +22,153 @@ const { t, profile, projects, featured } = await getSiteData(locale);
 ---
 
 <Layout locale={locale} title={profile.meta.title} description={ui[locale].description}>
-  <Header locale={locale} />
-  <main id="main-content">
-    <div class="hero-surface">
-      <HeroWaveField />
+  <div class="landing-deck">
+    <!-- 1. Hero -->
+    <div class="hero-curtain">
+      <DitheringWaveShader variant="hero" pxSize={2} speed={0.55} />
+      <Header locale={locale} />
       <Hero locale={locale} t={t} />
     </div>
-    <FeaturedProject locale={locale} project={featured} />
-    <Projects locale={locale} projects={projects} t={t} />
-    <div class="stack-surface">
-      <Stack t={t} locale={locale} />
+
+    <main id="main-content" class="curtain-stack">
+      <!-- 2. Tarjetas -->
+      <div class="curtain-sheet curtain-sheet--sticky curtain-sheet--base" style="--curtain-z: 2">
+        <Highlights locale={locale} />
+      </div>
+
+      <!-- 3. BazPOS -->
+      <div class="curtain-sheet curtain-sheet--elevated" style="--curtain-z: 3">
+        <FeaturedProject locale={locale} project={featured} />
+      </div>
+
+      <!-- 4. Parche kernel Linux -->
+      <div class="curtain-sheet curtain-sheet--sticky curtain-sheet--base" style="--curtain-z: 4">
+        <LinuxKernel locale={locale} />
+      </div>
+
+      <!-- 5. Más proyectos -->
+      <div class="curtain-sheet curtain-sheet--elevated" style="--curtain-z: 5">
+        <Projects locale={locale} projects={projects} t={t} />
+      </div>
+
+      <!-- 6. Stack -->
+      <div class="curtain-sheet curtain-sheet--sticky curtain-sheet--base" style="--curtain-z: 6">
+        <Stack t={t} locale={locale} />
+      </div>
+
+      <!-- 7. Decisiones en proyectos reales -->
+      <div class="curtain-sheet curtain-sheet--elevated" style="--curtain-z: 7">
+        <Decisions locale={locale} />
+      </div>
+
+      <!-- 8. Sobre mí -->
+      <div class="curtain-sheet curtain-sheet--sticky curtain-sheet--base" style="--curtain-z: 8">
+        <AboutSummary locale={locale} />
+      </div>
+
+      <!-- 9. ¿Construimos algo juntos? -->
+      <div class="curtain-sheet curtain-sheet--contact" style="--curtain-z: 9">
+        <Contact locale={locale} profile={profile} />
+      </div>
+    </main>
+
+    <div class="footer-layer">
+      <SiteFooter locale={locale} profile={profile} />
     </div>
-    <Contact locale={locale} profile={profile} />
-  </main>
-  <footer class="container site-footer">
-    <span>
-      © {new Date().getFullYear()} Nicolás Bazaes / {profile.location}
-    </span>
-    <a href="#intro">
-      <Icon name="terminal" />
-      {ui[locale].terminal}
-    </a>
-  </footer>
+  </div>
 </Layout>
 
 <style>
-  .hero-surface {
+  .landing-deck {
     position: relative;
-    isolation: isolate;
   }
-  .hero-surface :global(.hero) {
+
+  .hero-curtain {
+    position: sticky;
+    top: 0;
     z-index: 1;
+    isolation: isolate;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-curtain :global(.site-header),
+  .hero-curtain :global(.hero) {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-curtain :global(.hero) {
+    flex: 1 0 auto;
+  }
+
+  .curtain-stack {
+    position: relative;
+    z-index: 2;
+  }
+
+  .curtain-sheet {
+    position: relative;
+    z-index: var(--curtain-z, 2);
+    overflow-x: clip;
+    contain: layout style;
+    border-radius: 28px 28px 0 0;
+    border-top: 1px solid var(--color-rule);
+    box-shadow: 0 -6px 16px oklch(4% 0.02 300 / 0.28);
+  }
+  .curtain-sheet + .curtain-sheet {
+    margin-top: -20px;
+  }
+  :root[data-theme='light'] .curtain-sheet {
+    box-shadow: 0 -4px 12px oklch(24% 0.06 300 / 0.08);
+  }
+
+  .curtain-sheet--base {
+    background: var(--color-paper);
+  }
+
+  .curtain-sheet--elevated {
+    background: var(--color-paper-2);
+  }
+
+  .curtain-sheet--contact {
+    background: var(--color-contact);
+    overflow: hidden;
+  }
+
+  .curtain-sheet--sticky {
+    position: sticky;
+    top: 0;
+    min-height: min(76svh, 680px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .footer-layer {
+    position: relative;
+    z-index: 10;
+    background: var(--color-paper);
+  }
+
+  @media (max-width: 60rem), (max-height: 46rem) {
+    .hero-curtain,
+    .curtain-sheet--sticky {
+      position: relative;
+      min-height: auto;
+      display: block;
+    }
+    .curtain-sheet {
+      border-radius: 20px 20px 0 0;
+    }
+    .curtain-sheet + .curtain-sheet {
+      margin-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-curtain,
+    .curtain-sheet--sticky {
+      position: relative;
+    }
   }
 </style>

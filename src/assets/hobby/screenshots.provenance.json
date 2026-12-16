@@ -1,0 +1,92 @@
+{
+  "captureMethod": "adb exec-out screencap -p",
+  "environment": "Waydroid / Android, portrait, 1080×1920, density 420",
+  "imageLanguage": "es",
+  "theme": "light",
+  "data": "FamilyApp uses an isolated temporary backend with fictional family members Ana and Diego, shopping items, tasks, calendar events, household and savings accounts, and sample expenses. Cooking Assistant uses bundled sample recipes and five selected pantry ingredients. Its chatbot capture shows the genuine initial welcome message and an unsent draft, since the free AI endpoint in this APK is not configured. No generated AI replies were fabricated. No real accounts or AI credentials were used.",
+  "systemUI": "Android System UI demo mode: clock 09:41, notifications hidden, battery 100%.",
+  "imageEdits": "None. These PNG files are unmodified Android screen captures. Astro generates responsive WebP derivatives for the gallery.",
+  "applications": [
+    {
+      "repository": "https://github.com/nbazaes/family-app",
+      "package": "com.familyapp",
+      "version": "0.3.4",
+      "versionCode": 7,
+      "apk": {
+        "url": "https://github.com/nbazaes/family-app/releases/download/v0.3.4/FamilyApp-v0.3.4.apk",
+        "sha256": "cf9e0edd73cf4bbd136d06cc59b54fd18280ab4d2a83862953000e62b2ae3c99"
+      },
+      "screenshots": [
+        {
+          "file": "familyapp-compras.png",
+          "capturedAt": "2026-11-13T02:43:45.709648+00:00",
+          "width": 1080,
+          "height": 1920,
+          "sha256": "d4706d84e3e9f9a763563705592eb1964d8c268945eb760655bb9618716cd838"
+        },
+        {
+          "file": "familyapp-tareas.png",
+          "capturedAt": "2026-11-13T02:43:48.669304+00:00",
+          "width": 1080,
+          "height": 1920,
+          "sha256": "58187f1bac4988c14ed7058b8dfdf51326a07e059a23936617407caa089a894d"
+        },
+        {
+          "file": "familyapp-calendario.png",
+          "capturedAt": "2026-11-13T02:44:35.905400+00:00",
+          "width": 1080,
+          "height": 1920,
+          "sha256": "1424a19fd598181429129647cb9785e105b15128a77d01dc5af760c7b4b87f28"
+        },
+        {
+          "file": "familyapp-finanzas.png",
+          "capturedAt": "2026-11-13T02:57:06.073192+00:00",
+          "width": 1080,
+          "height": 1920,
+          "sha256": "af0a4374bf174c6c137840689e4021b3d04704ff92845abf6e1d0e81454fe9ae"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/nbazaes/asistente-cocina",
+      "package": "com.nbazaes.asistentecocina",
+      "version": "1.4.1-alpha",
+      "versionCode": 1,
+      "apk": {
+        "url": "https://github.com/nbazaes/asistente-cocina/releases/download/v1.4.1-alpha/asistente-cocina-1.4.1-alpha.apk",
+        "sha256": "64e0f0e15bca2a609596c9a95535f31a22ff1cd342eda3f94a4508dfdd1a9c64"
+      },
+      "screenshots": [
+        {
+          "file": "cocina-despensa.png",
+          "capturedAt": "2026-11-13T02:42:49.567224+00:00",
+          "width": 1080,
+          "height": 1920,
+          "sha256": "de8cc855c722f6055bbcc94505811db07db47628a3a21d8c89205b5192dd651e"
+        },
+        {
+          "file": "cocina-recetas.png",
+          "capturedAt": "2026-11-13T02:43:10.349911+00:00",
+          "width": 1080,
+          "height": 1920,
+          "sha256": "772df20123951491f104847ff48bf4d45805ab7316110cde3cb943bfde8ffd8d"
+        },
+        {
+          "file": "cocina-detalle.png",
+          "capturedAt": "2026-11-13T02:43:02.159574+00:00",
+          "width": 1080,
+          "height": 1920,
+          "sha256": "b587f58a209e5424108a9c20b0d667000f498aa207bffeb47dd22f028b549cc5"
+        },
+        {
+          "file": "cocina-chatbot.png",
+          "capturedAt": "2026-11-13T02:59:35.643189+00:00",
+          "width": 1080,
+          "height": 1920,
+          "sha256": "4d8cc66744c3c53b9d730843a0b04029c3e1e91f306df5d13383b698631281f6",
+          "note": "Initial welcome and unsent draft. System spell-check was temporarily disabled for this capture."
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 ---
 import type { Locale, ProfileData } from '../../data/translations';
-import { ui } from '../../lib/site';
+import { cvPath, ui } from '../../lib/site';
 import Icon from '../Icon.astro';
+import DitheringWaveShader from '../DitheringWaveShader.astro';
 interface Props {
   locale: Locale;
   profile: ProfileData;
@@ -11,6 +12,7 @@ const c = ui[locale];
 ---
 
 <section id="contact" class="contact section" aria-labelledby="contact-title">
+  <DitheringWaveShader variant="contact" pxSize={2} speed={0.55} />
   <div class="container contact-layout">
     <div>
       <h2 id="contact-title" data-motion="enter">
@@ -35,13 +37,17 @@ const c = ui[locale];
         {c.copy}
       </button>
       <div class="contact-links">
+        <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">
+          LinkedIn
+          <Icon name="external" />
+        </a>
         <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
           GitHub
           <Icon name="external" />
         </a>
-        <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">
-          LinkedIn
-          <Icon name="external" />
+        <a href={cvPath(locale)} download>
+          {c.cvPdf}
+          <Icon name="download" />
         </a>
       </div>
     </div>

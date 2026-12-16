@@ -1,46 +1,66 @@
 ---
 import type { Locale, TranslationData } from '../../data/translations';
-import { ui } from '../../lib/site';
+import { cvPath, ui } from '../../lib/site';
 import Icon from '../Icon.astro';
-import PortfolioTerminal from '../PortfolioTerminal.astro';
 interface Props {
   locale: Locale;
   t: TranslationData;
 }
-const { locale, t } = Astro.props;
+const { locale } = Astro.props;
+const es = locale === 'es';
 const c = ui[locale];
 ---
 
 <section id="intro" class="hero container" aria-labelledby="intro-title">
-  <div class="hero-heading">
-    <h1 id="intro-title" data-motion-intro="title">
-      Nicolás Bazaes
-    </h1>
+  <div class="hero-lead-block">
+    <div class="hero-status-pill" data-motion-intro="title">
+      <span class="hero-status-label">
+        {es ? 'ING. EN INFORMÁTICA · DIC 2026' : 'INFORMATICS ENG. · DEC 2026'}
+      </span>
+      <svg class="hero-status-wave" width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true">
+        <rect x="0.5" y="4" width="2" height="4" rx="1" fill="currentColor" />
+        <rect x="4" y="1" width="2" height="10" rx="1" fill="currentColor" />
+        <rect x="7.5" y="3" width="2" height="6" rx="1" fill="currentColor" />
+        <rect x="11" y="4.5" width="2" height="3" rx="1" fill="currentColor" />
+      </svg>
+      <span class="hero-status-chip">
+        {es ? 'DISPONIBLE · CL' : 'AVAILABLE · CL'}
+      </span>
+    </div>
+
+    <div class="hero-heading">
+      <h1 id="intro-title" data-motion-intro="title">
+        {es ? (
+          <>
+            Transformando la curiosidad en software e infraestructura{' '}
+            <span class="hero-accent">confiables.</span>
+          </>
+        ) : (
+          <>
+            Turning curiosity into reliable{' '}
+            <span class="hero-accent">software &amp; infrastructure.</span>
+          </>
+        )}
+      </h1>
+    </div>
   </div>
-  <div class="hero-copy" data-motion-intro="content">
-    <p class="hero-statement">
-      {locale === 'es'
-        ? 'Desarrollo aplicaciones web y cuido la infraestructura que las mantiene.'
-        : 'I build web applications and care for the infrastructure behind them.'}
+
+  <div class="hero-narrative" data-motion-intro="content">
+    <p>
+      {es
+        ? 'Soy Nicolás Bazaes, Backend Developer y entusiasta de Linux en Chile. Construyo APIs con Python y Django, interfaces con React y Astro, e infraestructura real sobre Linux y Docker.'
+        : 'I’m Nicolás Bazaes, a Backend Developer and Linux enthusiast in Chile. I build Python and Django APIs, React and Astro interfaces, and real Linux and Docker infrastructure.'}
     </p>
-    <div class="actions">
+
+    <div class="actions hero-actions">
       <a class="button primary" href="#bazpos">
         {c.featured}
         <Icon name="arrow" />
       </a>
-      <a class="button quiet" href="#contact">
-        {c.contact}
+      <a class="button quiet" href={cvPath(locale)} download>
+        <Icon name="download" />
+        {c.downloadCv}
       </a>
     </div>
-    <div class="hero-profile">
-      <p class="hero-description">{c.role}</p>
-      <div class="hero-status">
-        <span>{t.hero.statusBadge}</span>
-        <span class="hero-location">Los Ángeles, Chile</span>
-      </div>
-    </div>
-  </div>
-  <div class="hero-terminal" data-motion-intro="terminal">
-    <PortfolioTerminal locale={locale} />
   </div>
 </section>

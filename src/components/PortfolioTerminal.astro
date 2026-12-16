@@ -8,7 +8,7 @@ interface Props {
   variant?: 'embedded' | 'standalone';
 }
 const { locale, variant = 'embedded' } = Astro.props;
-const { profile, t, projects } = await getSiteData(locale);
+const { profile, t, projects, biography } = await getSiteData(locale);
 const copy = terminalCopy(locale);
 const TitleTag = variant === 'standalone' ? 'h1' : 'h2';
 const data = {
@@ -18,6 +18,11 @@ const data = {
   copy,
   projects,
   hero: t.hero,
+  biography: {
+    summary: biography.summary,
+    title: biography.title,
+    href: localePath(locale, locale === 'es' ? 'sobre-mi/' : 'about/'),
+  },
   stack: t.stack.groups,
   work: engineeringExamples(locale),
   home: localePath(locale),

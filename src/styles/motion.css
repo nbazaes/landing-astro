@@ -97,7 +97,12 @@
     [data-motion='enter'] {
       animation: portfolio-section-in linear both;
       animation-timeline: view() !important;
-      animation-range: entry 0% cover 40%;
+      animation-range: entry 0% entry 85%;
+    }
+    .curtain-sheet--sticky [data-motion='enter'] {
+      animation: none;
+      opacity: 1;
+      transform: none;
     }
     [data-motion='media'] {
       animation: portfolio-media-in linear both;

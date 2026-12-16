@@ -1,0 +1,445 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../data/translations';
+import { hobbyProjects } from '../data/hobby-projects';
+import { getSiteData, localePath } from '../lib/site';
+import Layout from '../layouts/Layout.astro';
+import Header from './landing/Header.astro';
+import SiteFooter from './SiteFooter.astro';
+import Icon from './Icon.astro';
+import ScreenshotCarousel from './ScreenshotCarousel.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { profile } = await getSiteData(locale);
+const es = locale === 'es';
+const title = es ? 'Proyectos hobby' : 'Hobby projects';
+const projects = hobbyProjects[locale].map((project) => ({
+  ...project,
+  categoryParts: project.category.split(' · '),
+}));
+const description = es
+  ? 'Apps pequeñas para necesidades cotidianas. Explora FamilyApp y Asistente de cocina IA, proyectos personales de Nicolás Bazaes.'
+  : 'Small apps for everyday needs. Explore FamilyApp and AI Cooking Assistant, personal projects by Nicolás Bazaes.';
+---
+
+<Layout locale={locale} hobbyPage title={`${title} | ${profile.name}`} description={description}>
+  <Header locale={locale} hobbyPage />
+  <main id="main-content" class="container hobby-page">
+    <header class="hobby-heading">
+      <a class="back-link" href={`${localePath(locale)}#projects`}>
+        <Icon name="arrow" />
+        {es ? 'Volver a proyectos' : 'Back to projects'}
+      </a>
+      <div class="heading-layout">
+        <div>
+          <h1>
+            {es ? 'Proyectos' : 'Hobby'} <span>{es ? 'hobby.' : 'projects.'}</span>
+          </h1>
+        </div>
+        <div class="hobby-intro">
+          <p class="statement">
+            {es
+              ? 'Apps personales para organizar la casa y cocinar con lo que tienes.'
+              : 'Personal apps for organizing your home and cooking with what you have.'}
+          </p>
+        </div>
+      </div>
+      <nav class="app-index" aria-label={es ? 'Apps en esta página' : 'Apps on this page'}>
+        {projects.map((project) => (
+          <a href={`#${project.id}`}>
+            <Image src={project.icon} alt="" width={40} height={40} />
+            <span>{project.name}</span>
+            <Icon name="arrow" />
+          </a>
+        ))}
+      </nav>
+    </header>
+    <div class="hobby-list">
+      {projects.map((project) => (
+        <article class="hobby-project" id={project.id} data-app={project.id}>
+          <div class="project-summary">
+            <p class="project-category">
+              <span>{project.categoryParts[0]}</span>
+              <span>{project.categoryParts[1]}</span>
+            </p>
+            <div class="project-identity">
+              <Image
+                class="project-icon"
+                src={project.icon}
+                alt=""
+                width={64}
+                height={64}
+                loading="lazy"
+                decoding="async"
+              />
+              <h2>{project.name}</h2>
+            </div>
+            <p>{project.description}</p>
+          </div>
+          <div class="project-detail">
+            <div class="project-functions">
+              <h3>{es ? 'Qué puedes hacer' : 'What you can do'}</h3>
+              <ul class="features" role="list" aria-label={es ? 'Funciones' : 'Features'}>
+                {project.features.map((feature) => (
+                  <li>{feature}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="project-stack">
+              <h3>{es ? 'Hecho con' : 'Built with'}</h3>
+              <ul class="tags" aria-label={es ? 'Tecnologías' : 'Technologies'}>
+                {project.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="project-links">
+              <a
+                class="button primary"
+                href={project.repository}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {es ? 'Ver código en GitHub' : 'View source on GitHub'}
+                <Icon name="external" />
+                <span class="sr-only">: {project.name}</span>
+              </a>
+            </div>
+            <p class="gallery-note">
+              {es
+                ? 'Capturas reales con datos de demostración. Desliza o usa las flechas; abre una imagen para verla completa.'
+                : 'Real screenshots with demo data. Swipe or use the arrows; open an image to view it full size.'}
+            </p>
+          </div>
+          <div class="project-gallery">
+            <ScreenshotCarousel
+              locale={locale}
+              name={project.name}
+              screenshots={project.screenshots}
+            />
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="hobby-closing">
+      <div>
+        <h2>{es ? 'Más proyectos' : 'More projects'}</h2>
+      </div>
+      <a class="button quiet" href={`${localePath(locale)}#projects`}>
+        {es ? 'Explorar el portafolio' : 'Explore the portfolio'}
+        <Icon name="arrow" />
+      </a>
+    </div>
+  </main>
+  <SiteFooter locale={locale} profile={profile} hobbyPage />
+</Layout>
+
+<style>
+  /* Hallmark · checked: 2026-11-13 · genre: modern-minimal (inferred) · theme: Lavender Working Directory · job: hire · built: the project · redesign: polish · v2.0.0 */
+  /* Hallmark · floor: 0 FAIL · reflex: 0 open (72 and 83 waived with evidence) · finish-review: subagent, ship · before: 5 FAIL, 12 REFLEX · keeps: localized routes, project anchors, screenshots, carousel behavior and user-approved two-column layout */
+  /* Hallmark · waive 72 · Inactive carousel slides are clipped · FamilyApp captions on inert offscreen slides are counted beyond the viewport; the visible caption has at least 16px of stage padding. */
+  /* Hallmark · waive 83 · Portfolio of original Android apps · FamilyApp and Cooking Assistant show the user's own real screenshots; only one capture per carousel is painted, while the renderer counts all eight slides. */
+  /* Hallmark · dismissed 41 · The token checker pairs dark ink with light paper across mutually exclusive themes; the rendered light and dark modes retain their own contrasting text and surface pairs. */
+  /* Hallmark · reworded "Hechas por curiosidad / Built out of curiosity" and "Pequeñas apps. Un lugar en el día a día. / Small apps. A place in everyday life." to a factual one-sentence introduction · gates 54, 58, 69 remove the generic eyebrow and duplicate slogan. */
+  /* Hallmark · reworded "Más allá del móvil." to "Más proyectos", "Beyond mobile." to "More projects" · gate 54 folds decorative navigation copy into concrete headings. */
+
+  .hobby-page {
+    padding-bottom: var(--space-2xl);
+  }
+  .hobby-heading {
+    margin-block: var(--space-xl) var(--space-2xl);
+    padding: var(--space-xl);
+    background: var(--color-paper-2);
+    border-radius: var(--radius-card);
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .back-link :global(svg) {
+    transform: rotate(180deg);
+  }
+  .back-link:hover {
+    text-decoration: underline;
+  }
+  .back-link:active,
+  .app-index a:active {
+    color: var(--color-accent-hover);
+  }
+  .hobby-page .button {
+    white-space: nowrap;
+  }
+  .hobby-page a:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 5px;
+    transition: none;
+  }
+  .heading-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: end;
+    margin-block: var(--space-xl);
+  }
+  h1 {
+    margin-top: var(--space-md);
+    font-size: clamp(3.5rem, 7.5vw, 7.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    color: var(--color-ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  h1 span {
+    display: block;
+    color: inherit;
+  }
+  .hobby-intro {
+    padding-bottom: var(--space-xs);
+  }
+  .statement {
+    font-size: var(--text-lead);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    color: var(--color-ink);
+    margin-bottom: 0;
+    max-width: 24ch;
+  }
+  .app-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--color-rule);
+  }
+  .app-index a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    min-width: 0;
+    min-height: 80px;
+    padding-top: var(--space-lg);
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+  .app-index a + a {
+    margin-left: var(--space-xl);
+  }
+  .app-index :global(img) {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
+  .app-index a > span:last-of-type {
+    flex: 1;
+  }
+  .app-index :global(svg) {
+    color: var(--color-accent);
+  }
+  .app-index a:hover > span:last-of-type {
+    text-decoration: underline;
+  }
+  .hobby-list {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .hobby-project {
+    --app-tint: var(--color-hobby-family-tint);
+    --carousel-surface: color-mix(in oklab, var(--color-paper) 86%, var(--app-tint));
+    --carousel-rule: color-mix(in oklab, var(--color-rule) 70%, var(--app-tint));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'summary summary' 'gallery detail';
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-xl);
+    align-items: start;
+    border-top: 1px solid var(--color-rule);
+    padding-block: var(--space-2xl);
+    scroll-margin-top: var(--space-xl);
+  }
+  .hobby-project[data-app='asistente-cocina'] {
+    --app-tint: var(--color-hobby-cooking-tint);
+  }
+  .project-summary {
+    grid-area: summary;
+    min-width: 0;
+  }
+  .project-summary > p:last-child {
+    max-width: none;
+    font-size: var(--text-lg);
+    color: var(--color-ink-2);
+    margin-top: var(--space-lg);
+    line-height: 1.6;
+  }
+  .project-category {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: 0 0 var(--space-lg);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+  .project-category > span + span {
+    border-left: 1px solid var(--color-rule);
+    padding-left: var(--space-sm);
+  }
+  h2 {
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+  }
+  .project-identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+  .project-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: var(--radius-card);
+  }
+  .project-detail {
+    grid-area: detail;
+    min-width: 0;
+    align-self: start;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: var(--space-xl);
+    padding-top: var(--space-xl);
+  }
+  .project-functions h3 {
+    font-size: var(--text-title);
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-lg);
+  }
+  .features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .features li {
+    padding-block: var(--space-md);
+    border-top: 1px solid var(--color-rule);
+    color: var(--color-ink-2);
+    line-height: 1.65;
+  }
+  .project-stack h3 {
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+  .project-stack .tags li {
+    background: var(--color-paper-2);
+    border-color: transparent;
+  }
+  .project-links a {
+    align-self: start;
+    padding-inline: var(--space-lg);
+  }
+  .project-gallery {
+    grid-area: gallery;
+    min-width: 0;
+  }
+  .gallery-note {
+    max-width: 44ch;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    line-height: 1.65;
+  }
+  .hobby-closing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl) var(--space-lg);
+  }
+  .hobby-closing h2 {
+    font-size: var(--text-lead);
+    margin-top: var(--space-sm);
+  }
+  @media (width > 47rem) {
+    .project-gallery :global(screenshot-carousel) {
+      margin-inline: 0;
+    }
+  }
+  @media (max-width: 60rem) {
+    .hobby-heading {
+      padding: var(--space-lg);
+    }
+    .heading-layout {
+      gap: var(--space-lg);
+    }
+    .app-index a + a {
+      margin-left: var(--space-lg);
+    }
+  }
+  @media (max-width: 47rem) {
+    .hobby-heading {
+      padding: var(--space-lg) var(--space-md);
+      margin-block: var(--space-lg) var(--space-xl);
+    }
+    .heading-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      margin-block: var(--space-lg);
+    }
+    h1 {
+      font-size: clamp(3.25rem, 13vw, 5.5rem);
+    }
+    .statement {
+      font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+    .app-index {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .app-index a + a {
+      margin-left: 0;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--color-rule);
+    }
+    .app-index a {
+      min-height: 64px;
+      gap: var(--space-sm);
+    }
+    .project-summary > p:last-child {
+      font-size: var(--text-md);
+    }
+    .hobby-project {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'summary' 'detail' 'gallery';
+      gap: var(--space-lg);
+      padding-block: var(--space-xl);
+    }
+    .project-detail {
+      gap: var(--space-lg);
+      padding-top: 0;
+    }
+    .project-identity {
+      gap: var(--space-sm);
+    }
+    .project-icon {
+      width: 56px;
+      height: 56px;
+    }
+    .project-functions h3 {
+      font-size: var(--text-xl);
+    }
+    .hobby-closing {
+      padding-top: var(--space-xl);
+    }
+  }
+</style>

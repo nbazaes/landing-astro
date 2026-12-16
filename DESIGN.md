@@ -151,7 +151,9 @@ At desktop widths the hero name spans both columns above the introduction and te
 
 One centered 1280px container, including gutters, serves all routes. The desktop gutter and column gap are 48px; tablet uses 32px; mobile gutters are 20px and column gaps 24px. At 1920px the container holds its size and the outer gutters grow. At 416px and below, the landing header puts navigation on a second row so the locale and 44px theme control keep comfortable targets. The standalone terminal header pairs a wrapping return link with grouped locale/theme controls.
 
-The masthead is open and non-sticky. The landing sequence is identity and terminal, a large BazPOS screenshot with project story and architecture, open project rows, a lavender tools directory with real engineering decisions, contact and a compact location/footer row. Content leads with names and evidence, rather than generic cards or decorative labels.
+The masthead is open and non-sticky. The landing sequence is identity and terminal, a large BazPOS screenshot with project story and architecture, open project rows, a lavender tools directory with real engineering decisions, contact and the shared site footer. Content leads with names and evidence, rather than generic cards or decorative labels.
+
+The footer pairs identity and location with Explore and Contact columns. Navigation uses the localized home, projects anchor, biography and terminal destinations; contact presents the real email, GitHub and LinkedIn links as minimal outline icons with accessible names and 44px targets. A thin rule separates copyright, privacy and return-to-top links. At 751px and below the columns stack; targets remain at least 44px high. Privacy pages share the masthead and footer, with a 65ch reading column, four concise sections, modest subheadings and clear provider links. Both languages retain matching canonical, alternate-language and language-preference routing.
 
 BazPOS detail pages inherit the light palette and type, retaining their original recording, captions, screenshots, transcript, architecture and external demo destination. Dedicated terminal routes retain the same command engine and standalone view.
 
@@ -182,3 +184,65 @@ Contact uses a direct mailto link and optional clipboard button. The existing st
 ## Do's and Don'ts
 
 Spanish and English share the same components and design. Keep real links, section IDs, handler hooks and data sources. The page is readable without JavaScript; terminal controls initialize only when available. All product media is existing user material, with no stand-ins. Use `overflow-x: clip` on html and body, safe grid tracks, visible focus, reduced-motion support and sufficient contrast on every surface.
+
+## Biography
+
+The landing biography uses the existing section heading and open project-row grid
+(1.35:1), with the shared quiet action. The full biography follows the BazPOS
+inner-page masthead: return link, page title and accented name, followed by a
+statement and introduction. Each content section pairs a section-scale heading
+with a reading column on the same grid. Experience and education use plain rows
+and thin rules; dates use Rethink Sans labels. Monospace is reserved for the
+actual upstream commit identifier. Mobile collapses the columns at 47rem.
+
+## Hobby project screenshots
+
+The bilingual hobby page shows each app’s original icon and four authentic
+Android screenshots captured through Waydroid with demonstration data. FamilyApp
+includes shopping, tasks, calendar and finances; Cooking Assistant includes its
+pantry, recipes, recipe detail and chatbot welcome with an unsent example query.
+Capture versions, source APKs and checksums are recorded in
+`src/assets/hobby/screenshots.provenance.json`.
+
+The hobby page uses a lavender editorial masthead with an oversized two-line
+page title in one ink color, one factual sentence and an app index. Decorative
+eyebrows, slogan copy and numbered ornaments are omitted. Each index entry
+uses the real app icon and links to its stable project anchor. The masthead
+becomes a single column on mobile, including stacked app links.
+
+Above 47rem each project uses two equal columns. Its factual platform/category labels, original
+64px icon, large app title and 20px description span both columns. Below them, a
+left-aligned carousel occupies the first column. The second column starts 40px
+below the carousel’s top and groups unnumbered feature rows separated by thin
+rules, a small technology heading with tonal tags, a filled source-code action,
+and a discreet capture note. Below 47rem the layout follows one column in reading
+order: identity, details and carousel; icons become 56px and descriptions return
+to body size. The page ends with a concrete “More projects” return-to-portfolio invitation.
+
+Each project has an independent, manually controlled screenshot carousel. The
+complete carousel stays limited to 26rem on desktop, including its stage; the
+mobile layout keeps its available width. The stage has a defined border without a competing soft shadow, consistent
+with the portfolio’s flat surface hierarchy.
+FamilyApp uses a forest/mint tint from its original identity, while Cooking
+Assistant uses a warm cream tint. Both blend with the active paper token to
+remain comfortable in light and dark mode; the actual screenshots keep their
+original colors. The two app tint tokens live in the shared theme block and are scoped to each
+project through inherited carousel surface and rule variables.
+
+One complete portrait image, up to 24rem wide, appears with its localized caption.
+Previous/next controls, a position counter and four indicators sit below it.
+Touch users can swipe horizontally while retaining vertical page scroll and
+pinch zoom. Images link to their original PNGs; Astro generates responsive,
+lazy-loaded WebP derivatives.
+
+The carousel’s purpose is spatial continuity while browsing occasional project
+screenshots. A single flex track transitions its `transform` over the shared
+280ms duration and existing ease-out curve. Rapid navigation retargets the CSS
+transition; there is no autoplay or animation dependency. Keyboard arrows,
+Home/End and keyboard-activated buttons change slides immediately. Reduced
+motion removes track movement. Only the selected slide is exposed to assistive
+technology and keyboard focus, controls have localized names and 44px targets,
+and position updates are announced politely. Without JavaScript, all screenshots
+remain available in a native horizontal scroll-snap gallery; inactive scripted
+controls stay hidden. Disconnecting a carousel removes listeners and restores
+the fallback.

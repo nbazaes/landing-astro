@@ -1,0 +1,66 @@
+{
+  "title": "About me",
+  "headline": "A lifelong curiosity, turned into a profession.",
+  "summary": "I’m Nicolás Bazaes, a Backend Developer based in Los Ángeles, Biobío, Chile. More than 5 years in sales and IT support have taught me to build with the people using the software in mind. I work with Python, Django, Linux, Docker, and databases, and I look after the servers that keep my applications running.",
+  "more": "More about me",
+  "story": [
+    "I got my first computer when I was five. Ever since, experimenting with technology has been part of my life: trying things out, changing settings, and discovering how things work. It is more than my job; it is still one of my hobbies, alongside video games and music.",
+    "I sometimes joke that, since my music projects never took off, I decided to turn my love of computing into a profession. In reality, when I chose to continue my education, IT and then Informatics Engineering felt like the natural next step. I began my studies in the United States and continued them in Chile.",
+    "At BioCar I brought together two experiences: helping customers and developing tools for their daily work. Firsthand knowledge of sales, inventory, and the challenges of a business gave me the context to build BazPOS. I want to keep growing as a Full Stack Developer while staying close to Linux, infrastructure, and the curiosity that got me started."
+  ],
+  "experienceTitle": "Professional experience",
+  "experience": [
+    {
+      "role": "Software Development Intern",
+      "organization": "BioCar Repuestos · Los Ángeles, Biobío",
+      "period": "July – October 2026",
+      "details": [
+        "Designed and implemented BazPOS with a React SPA and a Django REST API, replacing manual Excel tracking and daily stock discrepancies with real-time inventory.",
+        "In my experience during the internship, a sale went from taking up to 30 minutes to a maximum of 5; complete adjustment-kit sales took between 10 and 15 minutes.",
+        "Deployed the POS on my own VPS and managed the network and server maintenance."
+      ],
+      "link": {
+        "label": "Explore BazPOS",
+        "href": "/en/projects/bazpos/"
+      }
+    },
+    {
+      "role": "Sales and IT support",
+      "organization": "BioCar Repuestos · Los Ángeles, Biobío",
+      "period": "November 2021 – present",
+      "details": [
+        "Customer service and sales of more than 500 products per week, finding solutions for customers’ specific needs.",
+        "Alongside sales, I maintain the local network, computers, and printers to support day-to-day operations."
+      ]
+    }
+  ],
+  "educationTitle": "Education",
+  "education": [
+    {
+      "title": "Informatics Engineering",
+      "institution": "Instituto Profesional INACAP · Los Ángeles, Biobío",
+      "period": "In progress · expected completion: December 2026",
+      "detail": "Coursework in Full Stack development, agile methodologies, differential calculus, and software engineering."
+    },
+    {
+      "title": "University preparation and Computer Science studies",
+      "institution": "Ensign College / English Language Center · Provo and Salt Lake City, USA",
+      "period": "September 2019 – August 2020",
+      "detail": "A period of study in the United States that also helped me develop my English in an academic setting."
+    }
+  ],
+  "credentialsTitle": "Certifications and languages",
+  "credentials": [
+    "AWS Cloud Foundations · AWS",
+    "Full Stack Developer · INACAP · May 2025",
+    "Basic application development · INACAP",
+    "Database design and management · INACAP",
+    "Agile systems design · INACAP",
+    "Computer support · INACAP"
+  ],
+  "languages": "Native Spanish and advanced English, with academic and professional experience in the United States. TOEFL: 105, taken on November 9, 2019.",
+  "contributionTitle": "A contribution to Linux",
+  "contribution": "In May 2026, I contributed a patch integrated into the Linux kernel to enable automatic detection of the ThinkPad E490 touchpad in RMI4/SMBus mode. A practical way to contribute to the software I use and enjoy exploring.",
+  "communityTitle": "Technology and community",
+  "community": "I also take part in community leadership. To make organizing easier, I built a multitenant scheduling platform with React and Supabase, including authentication and access controls for each community. It is the project featured in this portfolio as Registro de agendas (community scheduling)."
+}

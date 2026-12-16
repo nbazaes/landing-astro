@@ -1,27 +1,31 @@
 ---
 name: 'webconstAD'
-order: 3
+displayName: 'Constant Digitales'
+order: 4
 iconName: 'palette'
 githubUrl: 'https://github.com/nbazaes/webconstAD'
+sourceLabel:
+  es: 'Código anterior · Django'
+  en: 'Legacy source · Django'
+demoUrl: 'https://constantdigitales.com'
 tags:
-  - 'Django'
-  - 'Python'
-  - 'JavaScript'
-  - 'SQLite'
+  - 'Astro'
+  - 'Cloudflare Workers'
+  - 'Cloudflare R2'
   - 'E-Commerce'
 category:
-  en: 'Art Showcase & E-Commerce'
-  es: 'Galería de Arte y Comercio Digital'
+  en: 'Digital Art E-Commerce'
+  es: 'Comercio de arte digital'
 description:
-  en: 'A custom web application and prototype built for a local digital artist to exhibit creative portfolios, manage client inquiries, and sell artwork.'
-  es: 'Prototipo web fullstack diseñado para que un artista local exhiba sus obras de arte digital, atienda consultas de clientes y gestione ventas online.'
+  en: 'My e-commerce project for a local artist’s digital art files, started in 2025 and now in production. Version 2 uses Astro, Cloudflare Workers for the frontend and backend, and R2 for files. The current source is on GitLab; the GitHub link contains the legacy Django version.'
+  es: 'E-commerce propio de archivos artísticos digitales de una artista local, iniciado en 2025 y actualmente en producción. La versión 2 usa Astro, Cloudflare Workers para frontend y backend y R2 para archivos. El código actual está en GitLab; el enlace de GitHub corresponde a la versión anterior en Django.'
 metrics:
   en:
-    - 'Interactive gallery showcase'
-    - 'Inquiry & sales handling'
-    - 'Django backend architecture'
+    - 'Digital art files'
+    - 'Serverless deployment on Cloudflare'
+    - 'Version 2 source on GitLab; legacy Django source on GitHub'
   es:
-    - 'Galería interactiva'
-    - 'Gestión de consultas y ventas'
-    - 'Arquitectura backend en Django'
+    - 'Archivos artísticos digitales'
+    - 'Despliegue serverless en Cloudflare'
+    - 'Versión 2 en GitLab; código anterior en Django en GitHub'
 ---

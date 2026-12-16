@@ -1,0 +1,127 @@
+---
+import type { Locale } from '../../data/translations';
+import Icon from '../Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+const commitUrl = 'https://github.com/torvalds/linux/commit/16ca52bc209fa4bf9239cd9e5643e95533476b58';
+
+const details = es
+  ? [
+      ['Problema', 'El touchpad del Lenovo ThinkPad E490 requería configuración manual para operar mediante RMI4 sobre SMBus en Linux.'],
+      ['Solución', 'Agregué el identificador de hardware a la tabla de dispositivos soportados en el subsistema input/synaptics para habilitar la detección automática.'],
+      ['Resultado', 'Parche revisado e integrado en la rama principal de torvalds/linux en mayo de 2026.'],
+    ]
+  : [
+      ['Problem', 'The Lenovo ThinkPad E490 touchpad required manual configuration to run over RMI4/SMBus on Linux.'],
+      ['Solution', 'Added the hardware ID to the supported device table in the input/synaptics subsystem to enable automatic detection.'],
+      ['Outcome', 'Reviewed and merged upstream into torvalds/linux in May 2026.'],
+    ];
+---
+
+<section id="linux-kernel" class="section container" aria-labelledby="linux-kernel-title">
+  <div class="section-heading">
+    <h2 id="linux-kernel-title">
+      {es ? 'Parche en el kernel de Linux' : 'Linux kernel patch'}
+    </h2>
+    <p>
+      {es
+        ? 'Contribución upstream aceptada en torvalds/linux.'
+        : 'Upstream contribution merged into torvalds/linux.'}
+    </p>
+  </div>
+  <div class="project-row kernel-row" data-motion="enter">
+    <div class="project-summary">
+      <h3>
+        {es
+          ? 'Detección automática del touchpad ThinkPad E490 en modo RMI4/SMBus'
+          : 'Automatic ThinkPad E490 touchpad detection in RMI4/SMBus mode'}
+      </h3>
+      <p class="kernel-meta">
+        <span>torvalds/linux</span>
+        <span aria-hidden="true">·</span>
+        <code>16ca52bc209f</code>
+        <span aria-hidden="true">·</span>
+        <span>{es ? 'Mayo 2026' : 'May 2026'}</span>
+      </p>
+      <p>
+        {es
+          ? 'Trabajar a diario sobre Linux me llevó a diagnosticar el comportamiento del driver synaptics en mi propio equipo, preparar el parche siguiendo las convenciones de la lista de correo del kernel y enviarlo upstream hasta su integración.'
+          : 'Using Linux daily led me to diagnose the synaptics driver behavior on my own laptop, prepare the patch following kernel mailing list conventions, and submit it upstream until merge.'}
+      </p>
+      <div class="actions">
+        <a class="button quiet" href={commitUrl} target="_blank" rel="noopener noreferrer">
+          {es ? 'Ver commit en GitHub' : 'View commit on GitHub'}
+          <Icon name="external" />
+        </a>
+      </div>
+    </div>
+    <dl class="kernel-details">
+      {details.map(([term, desc]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{desc}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .kernel-row {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .kernel-row h3 {
+    text-wrap: balance;
+    max-width: 28ch;
+  }
+  .kernel-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+    margin-bottom: var(--space-md);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+  }
+  .kernel-meta code {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs);
+    padding: 2px 6px;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-control);
+    color: var(--color-ink);
+    background: var(--color-paper-2);
+  }
+  .kernel-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding-top: var(--space-xs);
+  }
+  .kernel-details > div {
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .kernel-details > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .kernel-details dt {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-bottom: var(--space-2xs);
+  }
+  .kernel-details dd {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-ink-2);
+  }
+</style>

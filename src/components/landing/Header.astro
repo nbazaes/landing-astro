@@ -1,16 +1,26 @@
 ---
 import type { Locale } from '../../data/translations';
-import { localePath, ui } from '../../lib/site';
+import { localePath, aboutPath, privacyPath, hobbyPath, ui } from '../../lib/site';
 import ThemeToggle from '../ThemeToggle.astro';
 interface Props {
   locale: Locale;
   projectPage?: boolean;
+  aboutPage?: boolean;
+  privacyPage?: boolean;
+  hobbyPage?: boolean;
 }
-const { locale, projectPage = false } = Astro.props;
+const {
+  locale,
+  projectPage = false,
+  aboutPage = false,
+  privacyPage = false,
+  hobbyPage = false,
+} = Astro.props;
+const innerPage = projectPage || aboutPage || privacyPage || hobbyPage;
 const c = ui[locale];
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { 'site-header--inner': innerPage }]}>
   <div class="container header-inner">
     <a class="brand" href={localePath(locale)} aria-label="Nicolás Bazaes">
       <span class="brand-mark" aria-hidden="true">
@@ -18,25 +28,52 @@ const c = ui[locale];
       </span>
       <span class="brand-name">Nicolás Bazaes</span>
     </a>
-    <nav aria-label={locale === 'es' ? 'Navegación principal' : 'Main navigation'}>
-      <a href={projectPage ? '#main-content' : '#bazpos'}>BazPOS</a>
-      <a href={projectPage ? `${localePath(locale)}#projects` : '#projects'}>
-        {locale === 'es' ? 'Proyectos' : 'Projects'}
+
+    <div class="header-controls">
+      <nav class="header-pill" aria-label={locale === 'es' ? 'Navegación principal' : 'Main navigation'}>
+        <a
+          href={
+            projectPage ? '#main-content' : innerPage ? `${localePath(locale)}#bazpos` : '#bazpos'
+          }
+        >
+          BazPOS
+        </a>
+        <a href={innerPage ? `${localePath(locale)}#projects` : '#projects'}>
+          {locale === 'es' ? 'Proyectos' : 'Projects'}
+        </a>
+        <a href={aboutPath(locale)} aria-current={aboutPage ? 'page' : undefined}>
+          {locale === 'es' ? 'Sobre mí' : 'About'}
+        </a>
+        <span class="pill-divider" aria-hidden="true"></span>
+        <a
+          class="language-link"
+          href={
+            hobbyPage
+              ? hobbyPath(locale === 'es' ? 'en' : 'es')
+              : privacyPage
+                ? privacyPath(locale === 'es' ? 'en' : 'es')
+                : aboutPage
+                  ? aboutPath(locale === 'es' ? 'en' : 'es')
+                  : localePath(
+                      locale === 'es' ? 'en' : 'es',
+                      projectPage ? (locale === 'es' ? 'projects/bazpos/' : 'proyectos/bazpos/') : '',
+                    )
+          }
+          data-locale={locale === 'es' ? 'en' : 'es'}
+          lang={locale === 'es' ? 'en' : 'es'}
+          aria-label={c.language}
+        >
+          {locale === 'es' ? 'EN' : 'ES'}
+        </a>
+        <ThemeToggle locale={locale} />
+      </nav>
+
+      <a
+        class="header-cta"
+        href={innerPage ? `${localePath(locale)}#contact` : '#contact'}
+      >
+        {c.contact}
       </a>
-      <a href={projectPage ? `${localePath(locale)}#contact` : '#contact'}>{c.contact}</a>
-    </nav>
-    <a
-      class="language-link"
-      href={localePath(
-        locale === 'es' ? 'en' : 'es',
-        projectPage ? (locale === 'es' ? 'projects/bazpos/' : 'proyectos/bazpos/') : '',
-      )}
-      data-locale={locale === 'es' ? 'en' : 'es'}
-      lang={locale === 'es' ? 'en' : 'es'}
-      aria-label={c.language}
-    >
-      {locale === 'es' ? 'EN' : 'ES'}
-    </a>
-    <ThemeToggle locale={locale} />
+    </div>
   </div>
 </header>

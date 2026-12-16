@@ -116,14 +116,16 @@ export const siteSchema = z.object({
 
 export const projectSchema = z.object({
   name: z.string(),
-  displayName: z.string().optional(),
+  displayName: z.union([z.string(), z.object({ en: z.string(), es: z.string() })]).optional(),
   featured: z.boolean().default(false),
+  group: z.enum(['main', 'academic']).default('main'),
   order: z.number().default(99),
   architecture: z
     .array(z.object({ name: z.string(), role: z.object({ en: z.string(), es: z.string() }) }))
     .optional(),
   iconName: z.string(),
   githubUrl: z.url(),
+  sourceLabel: z.object({ en: z.string(), es: z.string() }).optional(),
   demoUrl: z.url().optional(),
   tags: z.array(z.string()),
   category: z.object({ en: z.string(), es: z.string() }),
@@ -131,7 +133,45 @@ export const projectSchema = z.object({
   metrics: z.object({ en: z.array(z.string()), es: z.array(z.string()) }),
 });
 
+const biographySchema = z.object({
+  title: z.string(),
+  headline: z.string(),
+  summary: z.string(),
+  more: z.string(),
+  story: z.array(z.string()),
+  experienceTitle: z.string(),
+  experience: z.array(
+    z.object({
+      role: z.string(),
+      organization: z.string(),
+      period: z.string(),
+      details: z.array(z.string()),
+      link: z.object({ label: z.string(), href: z.string() }).optional(),
+    }),
+  ),
+  educationTitle: z.string(),
+  education: z.array(
+    z.object({
+      title: z.string(),
+      institution: z.string(),
+      period: z.string(),
+      detail: z.string(),
+    }),
+  ),
+  credentialsTitle: z.string(),
+  credentials: z.array(z.string()),
+  languages: z.string(),
+  contributionTitle: z.string(),
+  contribution: z.string(),
+  communityTitle: z.string(),
+  community: z.string(),
+});
+
 export const collections = {
+  biography: defineCollection({
+    loader: glob({ base: './src/content/biography', pattern: '**/*.json' }),
+    schema: biographySchema,
+  }),
   profile: defineCollection({
     loader: glob({ base: './src/content', pattern: 'profile.md' }),
     schema: profileSchema,

@@ -1,12 +1,17 @@
 ---
 import type { Locale, ProjectData, TranslationData } from '../../data/translations';
 import Icon from '../Icon.astro';
+import { hobbyPath, projectTitle } from '../../lib/site';
 interface Props {
   locale: Locale;
   projects: ProjectData[];
   t: TranslationData;
 }
 const { locale, projects, t } = Astro.props;
+const mainProjects = projects.filter((project) => !project.featured && project.group === 'main');
+const academicProjects = projects.filter(
+  (project) => !project.featured && project.group === 'academic',
+);
 ---
 
 <section id="projects" class="section container" aria-labelledby="projects-title">
@@ -19,12 +24,12 @@ const { locale, projects, t } = Astro.props;
     </p>
   </div>
   <div class="projects-list">
-    {projects
-      .filter((project) => !project.featured)
-      .map((project) => (
+    {mainProjects.map((project) => {
+      const title = projectTitle(project, locale);
+      return (
         <article class="project-row" data-motion="enter">
           <div class="project-summary">
-            <h3>{project.displayName ?? project.name}</h3>
+            <h3>{title}</h3>
             <p class="project-category">{project.category[locale]}</p>
             <p>{project.description[locale]}</p>
           </div>
@@ -36,25 +41,137 @@ const { locale, projects, t } = Astro.props;
             </ul>
             <div class="project-links">
               <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                {t.projects.viewCode}
+                {project.sourceLabel?.[locale] ?? t.projects.viewCode}
                 <Icon name="external" />
-                <span class="sr-only">: {project.name}</span>
+                <span class="sr-only">: {title}</span>
               </a>
               {project.demoUrl && (
                 <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
                   {t.projects.liveDemo}
                   <Icon name="arrow" />
-                  <span class="sr-only">: {project.name}</span>
+                  <span class="sr-only">: {title}</span>
                 </a>
               )}
             </div>
           </div>
         </article>
-      ))}
+      );
+    })}
+  </div>
+  {academicProjects.length > 0 && (
+    <div id="academic-projects" class="academic-projects" aria-labelledby="academic-projects-title">
+      <div class="section-heading academic-heading">
+        <h3 id="academic-projects-title">
+          {locale === 'es' ? 'Proyectos académicos' : 'Academic projects'}
+        </h3>
+        <p>
+          {locale === 'es'
+            ? 'Proyectos desarrollados en Ingeniería en Informática (INACAP).'
+            : 'Projects developed during my Informatics Engineering degree (INACAP).'}
+        </p>
+      </div>
+      <div class="projects-list">
+        {academicProjects.map((project) => {
+          const title = projectTitle(project, locale);
+          return (
+            <article class="project-row" data-motion="enter">
+              <div class="project-summary">
+                <h4>{title}</h4>
+                <p class="project-category">{project.category[locale]}</p>
+                <p>{project.description[locale]}</p>
+              </div>
+              <div class="project-detail">
+                <ul class="tags" aria-label={locale === 'es' ? 'Tecnologías' : 'Technologies'}>
+                  {project.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+                <div class="project-links">
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                    {project.sourceLabel?.[locale] ?? t.projects.viewCode}
+                    <Icon name="external" />
+                    <span class="sr-only">: {title}</span>
+                  </a>
+                  {project.demoUrl && (
+                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                      {t.projects.liveDemo}
+                      <Icon name="arrow" />
+                      <span class="sr-only">: {title}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  )}
+  <div class="hobby-invitation">
+    <div>
+      <h3>
+        {locale === 'es' ? 'También construyo por curiosidad.' : 'I also build out of curiosity.'}
+      </h3>
+      <p>
+        {locale === 'es'
+          ? 'Apps para el día a día y proyectos personales: FamilyApp y Asistente de cocina IA.'
+          : 'Everyday apps and personal projects: FamilyApp and AI Cooking Assistant.'}
+      </p>
+    </div>
+    <a class="button quiet" href={hobbyPath(locale)}>
+      {locale === 'es' ? 'Explorar proyectos hobby' : 'Explore hobby projects'}
+      <Icon name="arrow" />
+    </a>
   </div>
 </section>
 
 <style>
+  .academic-projects {
+    margin-top: var(--space-3xl);
+  }
+  .academic-heading h3 {
+    font-size: var(--text-section);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  .academic-projects .project-summary h4 {
+    font-size: var(--text-title);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+  .hobby-invitation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+    padding: var(--space-lg);
+    background: var(--color-paper);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+  }
+  .hobby-invitation h3 {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+  }
+  .hobby-invitation p {
+    max-width: 55ch;
+  }
+  .hobby-invitation a {
+    flex-shrink: 0;
+  }
+  @media (max-width: 47rem) {
+    .hobby-invitation {
+      flex-direction: column;
+      align-items: start;
+    }
+  }
+
   h2 {
     overflow-wrap: break-word;
     min-width: 0;

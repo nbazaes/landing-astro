@@ -5,10 +5,16 @@ export const GET: APIRoute = async () => {
   const urls = [
     '/',
     '/en/',
+    '/sobre-mi/',
+    '/en/about/',
+    '/privacidad/',
+    '/en/privacy/',
     '/terminal/',
     '/en/terminal/',
     '/proyectos/bazpos/',
     '/en/projects/bazpos/',
+    '/proyectos/hobby/',
+    '/en/projects/hobby/',
   ];
   const body = urls
     .map((path) => `<url><loc>${new URL(path, profile.meta.ogUrl).href}</loc></url>`)

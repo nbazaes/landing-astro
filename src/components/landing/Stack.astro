@@ -1,13 +1,10 @@
 ---
-import Icon from '../Icon.astro';
-import { engineeringExamples } from '../../lib/engineering';
 import type { Locale, TranslationData } from '../../data/translations';
 interface Props {
   t: TranslationData;
   locale: Locale;
 }
-const { t, locale } = Astro.props;
-const examples = engineeringExamples(locale);
+const { t } = Astro.props;
 ---
 
 <section id="stack" class="section container" aria-labelledby="stack-title">
@@ -30,21 +27,4 @@ const examples = engineeringExamples(locale);
       </div>
     ))}
   </div>
-  <section id="work" class="principles" aria-labelledby="work-title">
-    <h3 id="work-title">
-      {locale === 'es' ? 'Decisiones en proyectos reales' : 'Decisions in real projects'}
-    </h3>
-    <div>
-      {examples.map((item) => (
-        <div>
-          <h4>{item.title}</h4>
-          <p>{item.description}</p>
-          <a href={item.href}>
-            {item.label}
-            <Icon name="external" />
-          </a>
-        </div>
-      ))}
-    </div>
-  </section>
 </section>

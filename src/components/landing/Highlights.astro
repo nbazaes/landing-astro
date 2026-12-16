@@ -1,0 +1,147 @@
+---
+import type { Locale } from '../../data/translations';
+import Icon from '../Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+
+const items = [
+  {
+    meta: es ? 'Upstream · mayo 2026' : 'Upstream · May 2026',
+    title: es ? 'Parche aceptado en el kernel de Linux' : 'Accepted Linux kernel patch',
+    description: es
+      ? 'Contribución integrada en torvalds/linux para detección automática del touchpad ThinkPad E490 en modo RMI4/SMBus.'
+      : 'Patch merged into torvalds/linux enabling automatic ThinkPad E490 touchpad detection in RMI4/SMBus mode.',
+    href: '#linux-kernel',
+    linkLabel: es ? 'Ver detalle del parche' : 'Read patch details',
+    external: false,
+  },
+  {
+    meta: es ? 'Producción · BioCar Repuestos' : 'Production · BioCar Repuestos',
+    title: es ? 'Práctica en BioCar y BazPOS' : 'BioCar internship & BazPOS',
+    description: es
+      ? 'Sistema de punto de venta e inventario en tiempo real con Django REST, React y MariaDB, desplegado en VPS propio.'
+      : 'Real-time point-of-sale and inventory system built with Django REST, React, and MariaDB, deployed on a self-hosted VPS.',
+    href: '#bazpos',
+    linkLabel: es ? 'Explorar BazPOS' : 'Explore BazPOS',
+    external: false,
+  },
+  {
+    meta: es ? 'Certificación · Credly' : 'Certification · Credly',
+    title: 'AWS Cloud Foundations',
+    description: es
+      ? 'Fundamentos de arquitectura cloud, redes, seguridad y servicios administrados en Amazon Web Services.'
+      : 'Core cloud architecture, networking, security, and managed services fundamentals on Amazon Web Services.',
+    href: 'https://www.credly.com/badges/e234e287-71ac-43df-8e88-25974de7d29f/',
+    linkLabel: es ? 'Ver credencial en Credly' : 'View badge on Credly',
+    external: true,
+  },
+];
+---
+
+<section id="highlights" class="highlights container" aria-label={es ? 'Destacados' : 'Highlights'}>
+  <div class="highlights-grid" data-motion="enter">
+    {items.map((item) => (
+      <article class="highlight-card">
+        <p class="highlight-meta">{item.meta}</p>
+        <h2>{item.title}</h2>
+        <p class="highlight-description">{item.description}</p>
+        <a
+          class="highlight-link"
+          href={item.href}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+        >
+          {item.linkLabel}
+          <Icon name={item.external ? 'external' : 'arrow'} />
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .highlights {
+    padding-block: var(--section-gap-s);
+  }
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+  .highlight-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper-2);
+    transition:
+      border-color var(--dur-short) ease,
+      background-color var(--dur-short) ease;
+  }
+  .highlight-meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .highlight-card h2 {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  .highlight-description {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-ink-2);
+    margin-bottom: auto;
+  }
+  .highlight-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    margin-top: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    align-self: flex-start;
+  }
+  .highlight-link :global(svg) {
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .highlight-card:has(.highlight-link:hover) {
+      border-color: var(--color-control-rule);
+    }
+    .highlight-link:hover {
+      color: var(--color-accent);
+    }
+    .highlight-link:hover :global(svg) {
+      transform: translateX(var(--motion-distance-icon));
+    }
+  }
+  @media (max-width: 60rem) {
+    .highlights {
+      padding-block: var(--space-xl) 0;
+    }
+    .highlights-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+  }
+</style>

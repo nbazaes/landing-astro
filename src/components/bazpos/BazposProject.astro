@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../landing/Header.astro';
 import Icon from '../Icon.astro';
+import SiteFooter from '../SiteFooter.astro';
 import { getSiteData, localePath } from '../../lib/site';
 import type { Locale } from '../../data/translations';
 import { bazposContent } from './content';
@@ -10,7 +11,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const c = bazposContent[locale];
-const { featured } = await getSiteData(locale);
+const { featured, profile } = await getSiteData(locale);
 ---
 
 <Layout
@@ -149,13 +150,7 @@ const { featured } = await getSiteData(locale);
       </div>
     </section>
   </main>
-  <footer class="container site-footer">
-    <span>{c.footer}</span>
-    <a href={localePath(locale)}>
-      {c.back}
-      <Icon name="arrow" />
-    </a>
-  </footer>
+  <SiteFooter locale={locale} profile={profile} />
 </Layout>
 <style>
   .project-hero {

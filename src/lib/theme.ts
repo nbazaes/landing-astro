@@ -29,7 +29,7 @@ export function initThemeControls() {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (meta) meta.content = getComputedStyle(root).getPropertyValue('--color-paper').trim();
   };
-  const applyPreference = () => apply(preference ?? (system.matches ? 'dark' : 'light'));
+  const applyPreference = () => apply(preference ?? 'dark');
 
   applyPreference();
   for (const button of buttons) {

@@ -1,0 +1,217 @@
+---
+import type { Locale } from '../data/translations';
+import { getSiteData, localePath } from '../lib/site';
+import Layout from '../layouts/Layout.astro';
+import Header from './landing/Header.astro';
+import SiteFooter from './SiteFooter.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { profile } = await getSiteData(locale);
+const c =
+  locale === 'es'
+    ? {
+        title: 'Privacidad',
+        description: 'Preferencias, contacto y servicios que utiliza este portafolio.',
+        back: 'Volver al inicio',
+        updated: 'Actualizado el 12 de noviembre de 2026',
+        intro: `Este es el portafolio de ${profile.name}. Así se utilizan tus datos al visitarlo.`,
+        preferences: 'En tu navegador',
+        preferencesBody:
+          'El idioma y el tema se guardan en tu navegador para recordarlos entre visitas. Puedes eliminarlos borrando los datos del sitio en sus ajustes de privacidad.',
+        terminalBody:
+          'Los comandos y el historial de la terminal se procesan en tu navegador y no se envían a un servidor para ejecutarlos.',
+        contact: 'Si me escribes',
+        contactBody:
+          'El correo abre tu aplicación de email. Usaré tu dirección y tu mensaje para responderte. Para consultas de privacidad o para solicitar la eliminación de tus mensajes, escríbeme a',
+        services: 'Servicios externos',
+        hostingBody:
+          'Cloudflare Pages aloja y protege el sitio. Puede procesar datos de conexión, como tu IP y navegador.',
+        cloudflarePolicy: 'Privacidad de Cloudflare',
+        analyticsBody:
+          'Cloudflare Web Analytics recibe estadísticas de visitas y rendimiento del sitio.',
+        analyticsDetails: 'Información sobre las mediciones',
+        fontsBody: 'Google Fonts sirve las tipografías y recibe datos de conexión, como tu IP.',
+        googlePolicy: 'Privacidad de Google',
+        links: 'Al salir del sitio',
+        linksBody:
+          'GitHub, LinkedIn y las aplicaciones de mis proyectos tienen sus propias prácticas de privacidad. Esta nota se refiere únicamente al portafolio.',
+      }
+    : {
+        title: 'Privacy',
+        description: 'Preferences, contact and services used by this portfolio.',
+        back: 'Back to home',
+        updated: 'Updated November 12, 2026',
+        intro: `This is ${profile.name}’s portfolio. Here is how your data is used when you visit.`,
+        preferences: 'In your browser',
+        preferencesBody:
+          'Your language and theme are saved in your browser between visits. You can remove them by clearing site data in your browser’s privacy settings.',
+        terminalBody:
+          'Terminal commands and history are processed in your browser and are not sent to a server for execution.',
+        contact: 'If you email me',
+        contactBody:
+          'The email link opens your email app. I use your address and message to reply. For privacy questions or to request deletion of your messages, write to',
+        services: 'External services',
+        hostingBody:
+          'Cloudflare Pages hosts and protects the site. It may process connection data such as your IP address and browser information.',
+        cloudflarePolicy: 'Cloudflare privacy policy',
+        analyticsBody: 'Cloudflare Web Analytics receives site visit and performance statistics.',
+        analyticsDetails: 'About these measurements',
+        fontsBody:
+          'Google Fonts serves the fonts and receives connection data such as your IP address.',
+        googlePolicy: 'Google privacy policy',
+        links: 'When you leave this site',
+        linksBody:
+          'GitHub, LinkedIn and my project applications have their own privacy practices. This notice applies only to the portfolio.',
+      };
+---
+
+<Layout
+  locale={locale}
+  privacyPage
+  title={`${c.title} | ${profile.name}`}
+  description={c.description}
+>
+  <Header locale={locale} privacyPage />
+  <main id="main-content" class="container privacy-page">
+    <header class="privacy-heading">
+      <a class="back-link" href={localePath(locale)}>
+        <Icon name="arrow" />
+        {c.back}
+      </a>
+      <h1>{c.title}</h1>
+      <p class="updated">
+        <time datetime="2026-11-12">{c.updated}</time>
+      </p>
+      <p class="introduction">{c.intro}</p>
+    </header>
+    <div class="privacy-sections">
+      <section aria-labelledby="privacy-preferences">
+        <h2 id="privacy-preferences">{c.preferences}</h2>
+        <p>{c.preferencesBody}</p>
+        <p>{c.terminalBody}</p>
+      </section>
+      <section aria-labelledby="privacy-contact">
+        <h2 id="privacy-contact">{c.contact}</h2>
+        <p>
+          {c.contactBody} <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+        </p>
+      </section>
+      <section aria-labelledby="privacy-hosting">
+        <h2 id="privacy-hosting">{c.services}</h2>
+        <ul>
+          <li>
+            {c.hostingBody}{' '}
+            <a href="https://www.cloudflare.com/privacypolicy/">{c.cloudflarePolicy}</a>.
+          </li>
+          <li>
+            {c.analyticsBody}{' '}
+            <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">
+              {c.analyticsDetails}
+            </a>
+            .
+          </li>
+          <li>
+            {c.fontsBody} <a href="https://policies.google.com/privacy">{c.googlePolicy}</a>.
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="privacy-external">
+        <h2 id="privacy-external">{c.links}</h2>
+        <p>{c.linksBody}</p>
+      </section>
+    </div>
+  </main>
+  <SiteFooter locale={locale} profile={profile} privacyPage />
+</Layout>
+
+<style>
+  .privacy-page {
+    padding-block: var(--space-xl) var(--section-gap);
+  }
+  .privacy-heading {
+    max-width: 65ch;
+    padding-bottom: var(--space-xl);
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+  .back-link :global(svg) {
+    transform: rotate(180deg);
+  }
+  h1 {
+    margin-top: var(--space-xl);
+    font-size: var(--text-section);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+  .updated {
+    margin-top: var(--space-lg);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+  .introduction {
+    margin-top: var(--space-lg);
+    font-size: var(--text-lg);
+    color: var(--color-ink-2);
+  }
+  .privacy-sections {
+    max-width: 65ch;
+  }
+  section {
+    border-top: 1px solid var(--color-rule);
+    padding-block: var(--space-lg);
+  }
+  h2 {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    margin-bottom: var(--space-sm);
+  }
+  section p,
+  ul {
+    color: var(--color-ink-2);
+    line-height: 1.7;
+  }
+  section p + p {
+    margin-top: var(--space-md);
+  }
+  section a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+  ul {
+    padding-left: var(--space-lg);
+    margin: 0;
+  }
+  li + li {
+    margin-top: var(--space-md);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      text-decoration: underline;
+    }
+  }
+  @media (max-width: 47rem) {
+    .privacy-page {
+      padding-top: var(--space-lg);
+    }
+    h1 {
+      margin-top: var(--space-lg);
+    }
+    .privacy-heading {
+      padding-bottom: var(--space-xl);
+    }
+  }
+</style>

@@ -11,6 +11,7 @@ type TerminalData = {
   copy: ReturnType<typeof terminalCopy>;
   projects: ProjectData[];
   hero: { subtext: string };
+  biography: { summary: string; title: string; href: string };
   stack: StackGroup[];
   work: ReturnType<typeof engineeringExamples>;
   home: string;
@@ -73,8 +74,12 @@ export function initTerminal(root: HTMLElement) {
   function historyReplace(section: string) {
     window.history.replaceState(null, '', `#${section}`);
   }
+  const titleOf = (project: ProjectData): string =>
+    (typeof project.displayName === 'string'
+      ? project.displayName
+      : project.displayName?.[locale]) ?? project.name;
   const source = (project: ProjectData): Line => ({
-    text: `${c.source}: ${project.displayName ?? project.name}`,
+    text: `${project.sourceLabel?.[locale] ?? c.source}: ${titleOf(project)}`,
     href: project.githubUrl,
   });
   function run(raw: string) {
@@ -104,16 +109,14 @@ export function initTerminal(root: HTMLElement) {
           );
           break;
         case 'about':
-          append([data.profile.name, data.hero.subtext]);
+          append([
+            data.profile.name,
+            data.biography.summary,
+            { text: data.biography.title, href: data.biography.href },
+          ]);
           break;
         case 'projects':
-          append(
-            data.projects.flatMap((p) => [
-              p.displayName ?? p.name,
-              p.description[locale],
-              source(p),
-            ]),
-          );
+          append(data.projects.flatMap((p) => [titleOf(p), p.description[locale], source(p)]));
           break;
         case 'bazpos': {
           const project = data.projects.find((p) => p.featured)!;

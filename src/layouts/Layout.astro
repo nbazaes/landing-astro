@@ -1,4 +1,5 @@
 ---
+import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 import '../styles/motion.css';
 import SiteStatus from '../components/SiteStatus.astro';
@@ -11,19 +12,57 @@ interface Props {
   locale?: Locale;
   terminal?: boolean;
   projectPage?: boolean;
+  aboutPage?: boolean;
+  privacyPage?: boolean;
+  hobbyPage?: boolean;
 }
-const { locale = 'es', terminal = false, projectPage = false } = Astro.props;
+const {
+  locale = 'es',
+  terminal = false,
+  projectPage = false,
+  aboutPage = false,
+  privacyPage = false,
+  hobbyPage = false,
+} = Astro.props;
 const { profile } = await getSiteData(locale);
 const { title = profile.meta.title, description = ui[locale].description } = Astro.props;
-const page = projectPage
+const page = hobbyPage
   ? locale === 'es'
-    ? 'proyectos/bazpos/'
-    : 'projects/bazpos/'
-  : terminal
-    ? 'terminal/'
-    : '';
+    ? 'proyectos/hobby/'
+    : 'projects/hobby/'
+  : privacyPage
+    ? locale === 'es'
+      ? 'privacidad/'
+      : 'privacy/'
+    : aboutPage
+      ? locale === 'es'
+        ? 'sobre-mi/'
+        : 'about/'
+      : projectPage
+        ? locale === 'es'
+          ? 'proyectos/bazpos/'
+          : 'projects/bazpos/'
+        : terminal
+          ? 'terminal/'
+          : '';
 const alternatePage = (lang: Locale) =>
-  projectPage ? (lang === 'es' ? 'proyectos/bazpos/' : 'projects/bazpos/') : page;
+  hobbyPage
+    ? lang === 'es'
+      ? 'proyectos/hobby/'
+      : 'projects/hobby/'
+    : privacyPage
+      ? lang === 'es'
+        ? 'privacidad/'
+        : 'privacy/'
+      : aboutPage
+        ? lang === 'es'
+          ? 'sobre-mi/'
+          : 'about/'
+        : projectPage
+          ? lang === 'es'
+            ? 'proyectos/bazpos/'
+            : 'projects/bazpos/'
+          : page;
 const canonical = new URL(localePath(locale, page), profile.meta.ogUrl);
 const socialImage = new URL('/social-card.png', profile.meta.ogUrl);
 ---
@@ -34,7 +73,7 @@ const socialImage = new URL('/social-card.png', profile.meta.ogUrl);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="oklch(98% 0.008 300)" />
+    <meta name="theme-color" content="oklch(12.5% 0.02 300)" />
     <script is:inline define:vars={{ themeStorageKey: THEME_STORAGE_KEY }}>
       (() => {
         let preference;
@@ -42,11 +81,7 @@ const socialImage = new URL('/social-card.png', profile.meta.ogUrl);
           preference = localStorage.getItem(themeStorageKey);
         } catch {}
         document.documentElement.dataset.theme =
-          preference === 'light' || preference === 'dark'
-            ? preference
-            : matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
+          preference === 'light' || preference === 'dark' ? preference : 'dark';
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -80,7 +115,7 @@ const socialImage = new URL('/social-card.png', profile.meta.ogUrl);
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Nicolás Bazaes — Fullstack Developer & Sysadmin. BazPOS · React · Django · Linux."
+      content="Nicolás Bazaes — Backend Developer. Linux Kernel Patch · BazPOS · AWS Cloud Foundations."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
@@ -90,17 +125,33 @@ const socialImage = new URL('/social-card.png', profile.meta.ogUrl);
           localStorage.getItem('nbazaes-locale') ?? localStorage.getItem('nb_portfolio_lang');
         if (
           preferred === 'en' &&
-          ['/', '/terminal', '/terminal/', '/proyectos/bazpos', '/proyectos/bazpos/'].includes(
-            location.pathname,
-          )
+          [
+            '/',
+            '/terminal',
+            '/terminal/',
+            '/proyectos/hobby',
+            '/proyectos/hobby/',
+            '/proyectos/bazpos',
+            '/proyectos/bazpos/',
+            '/sobre-mi',
+            '/sobre-mi/',
+            '/privacidad',
+            '/privacidad/',
+          ].includes(location.pathname)
         ) {
           location.replace(
             '/en' +
-              (location.pathname.startsWith('/proyectos/bazpos')
-                ? '/projects/bazpos/'
-                : location.pathname === '/'
-                  ? '/'
-                  : '/terminal/') +
+              (location.pathname.startsWith('/privacidad')
+                ? '/privacy/'
+                : location.pathname.startsWith('/proyectos/hobby')
+                  ? '/projects/hobby/'
+                  : location.pathname.startsWith('/proyectos/bazpos')
+                    ? '/projects/bazpos/'
+                    : location.pathname.startsWith('/sobre-mi')
+                      ? '/about/'
+                      : location.pathname === '/'
+                        ? '/'
+                        : '/terminal/') +
               location.search +
               location.hash,
           );
@@ -116,7 +167,7 @@ const socialImage = new URL('/social-card.png', profile.meta.ogUrl);
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body id="top">
     <!-- Lavender Working Directory: oversized identity, real interactive terminal and authentic BazPOS evidence.
     Shared light lavender surfaces, Rethink Sans reading, purple actions and IBM Plex Mono for commands.
     Preserve bilingual routes, progressive enhancement, project media and direct contact. -->
@@ -130,7 +181,9 @@ const socialImage = new URL('/social-card.png', profile.meta.ogUrl);
 <script>
   import { saveLocale } from '../lib/locale';
   import { initThemeControls } from '../lib/theme';
+  import { initSmoothScroll } from '../lib/smooth-scroll';
   initThemeControls();
+  initSmoothScroll();
   // The URL is the source of truth; saving the choice never blocks navigation.
   const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
   saveLocale(locale);

@@ -1,0 +1,66 @@
+{
+  "title": "Sobre mí",
+  "headline": "La curiosidad de siempre, convertida en profesión.",
+  "summary": "Soy Nicolás Bazaes, desarrollador Backend en Los Ángeles, Biobío. Llevo más de 5 años en ventas y soporte informático, y esa experiencia me ha enseñado a desarrollar pensando en quienes usan el software. Trabajo con Python, Django, Linux, Docker y bases de datos, y me ocupo de los servidores que mantienen mis aplicaciones funcionando.",
+  "more": "Más sobre mí",
+  "story": [
+    "Tuve mi primer computador a los cinco años. Desde entonces, experimentar con tecnología ha sido parte de mi vida: probar, cambiar configuraciones y descubrir cómo funcionan las cosas. No es solo mi trabajo; sigue siendo uno de mis hobbies, junto con los videojuegos y la música.",
+    "A veces bromeo con que, como mis proyectos musicales no despegaron, decidí profesionalizar mi gusto por la informática. Lo cierto es que, cuando quise continuar mi formación, estudiar TI y luego Ingeniería en Informática fue el paso natural. Comencé mis estudios en Estados Unidos y los continué en Chile.",
+    "En BioCar pude unir dos experiencias: atender a las personas y desarrollar herramientas para su trabajo diario. Conocer de cerca las ventas, el inventario y los problemas de un negocio me dio el contexto para construir BazPOS. Me interesa seguir creciendo como desarrollador Full Stack, sin dejar de lado Linux, la infraestructura ni la curiosidad con la que empecé."
+  ],
+  "experienceTitle": "Trayectoria profesional",
+  "experience": [
+    {
+      "role": "Practicante de Desarrollo de Software",
+      "organization": "BioCar Repuestos · Los Ángeles, Biobío",
+      "period": "Julio – octubre de 2026",
+      "details": [
+        "Diseñé e implementé BazPOS con React SPA y una API REST en Django. Reemplacé el control manual en Excel y sus desfases diarios de stock por inventario en tiempo real.",
+        "En mi experiencia durante la práctica, el tiempo de una venta pasó de hasta 30 minutos a un máximo de 5; las ventas de kits de ajuste completo tomaban entre 10 y 15 minutos.",
+        "Desplegué el POS en un VPS propio y me encargué de la red y la mantención del servidor."
+      ],
+      "link": {
+        "label": "Conocer BazPOS",
+        "href": "/proyectos/bazpos/"
+      }
+    },
+    {
+      "role": "Ventas y soporte informático",
+      "organization": "BioCar Repuestos · Los Ángeles, Biobío",
+      "period": "Noviembre de 2021 – presente",
+      "details": [
+        "Atención a clientes y venta de más de 500 productos semanales, buscando soluciones específicas para sus necesidades.",
+        "Además de las ventas, me encargo de la mantención de la red local, computadores e impresoras para apoyar la continuidad del trabajo."
+      ]
+    }
+  ],
+  "educationTitle": "Formación académica",
+  "education": [
+    {
+      "title": "Ingeniería en Informática",
+      "institution": "Instituto Profesional INACAP · Los Ángeles, Biobío",
+      "period": "En curso · titulación prevista: diciembre de 2026",
+      "detail": "Formación en desarrollo Full Stack, metodologías ágiles, cálculo diferencial e ingeniería de software."
+    },
+    {
+      "title": "Preparación universitaria y estudios en Ciencias de la Computación",
+      "institution": "Ensign College / English Language Center · Provo y Salt Lake City, EE. UU.",
+      "period": "Septiembre de 2019 – agosto de 2020",
+      "detail": "Una etapa de formación en Estados Unidos que también me permitió desarrollar mi inglés en un entorno académico."
+    }
+  ],
+  "credentialsTitle": "Certificaciones e idiomas",
+  "credentials": [
+    "AWS Cloud Foundations · AWS",
+    "Desarrollador Full Stack · INACAP · mayo de 2025",
+    "Desarrollo de aplicaciones básicas · INACAP",
+    "Diseño y gestión de bases de datos · INACAP",
+    "Diseño ágil de sistemas · INACAP",
+    "Soporte computacional · INACAP"
+  ],
+  "languages": "Español nativo e inglés avanzado, con experiencia académica y profesional en Estados Unidos. TOEFL: 105 puntos, rendido el 9 de noviembre de 2019.",
+  "contributionTitle": "Una contribución a Linux",
+  "contribution": "En mayo de 2026 contribuí con un parche integrado en el kernel de Linux para habilitar la detección automática del touchpad del ThinkPad E490 en modo RMI4/SMBus. Una forma concreta de aportar al software que uso y disfruto explorar.",
+  "communityTitle": "Tecnología y comunidad",
+  "community": "También participo en el liderazgo de una comunidad. Para facilitar su organización, desarrollé una plataforma multitenant de agendas con React y Supabase, con autenticación y control de acceso por comunidad. Es el proyecto que comparto en este portafolio como Registro de agendas."
+}

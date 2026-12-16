@@ -1,0 +1,253 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../data/translations';
+import type { ProjectScreenshot } from '../data/hobby-projects';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  name: string;
+  screenshots: ProjectScreenshot[];
+}
+const { locale, name, screenshots } = Astro.props;
+const es = locale === 'es';
+---
+
+<screenshot-carousel
+  role="region"
+  aria-roledescription={es ? 'carrusel' : 'carousel'}
+  aria-label={`${es ? 'Capturas de' : 'Screenshots of'} ${name}`}
+>
+  <div class="carousel-stage">
+    <div class="carousel-viewport" data-viewport>
+      <div class="carousel-track" data-track>
+        {screenshots.map((screenshot, index) => (
+          <figure
+            data-slide
+            data-caption={screenshot.caption}
+            role="group"
+            aria-roledescription={es ? 'diapositiva' : 'slide'}
+            aria-label={`${index + 1} / ${screenshots.length}: ${screenshot.caption}`}
+          >
+            <a
+              class="screenshot-link"
+              href={screenshot.image.src}
+              draggable="false"
+              aria-label={`${es ? 'Ver captura completa' : 'View full screenshot'}: ${name} — ${screenshot.caption}`}
+            >
+              <Image
+                src={screenshot.image}
+                alt={screenshot.alt}
+                width={540}
+                widths={[360, 720, 1080]}
+                sizes="(max-width: 30rem) calc(100vw - 72px), 384px"
+                format="webp"
+                quality={85}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </a>
+            <figcaption>
+              {screenshot.caption}
+              <Icon name="external" />
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="carousel-controls" data-controls hidden>
+    <div class="carousel-navigation">
+      <button
+        type="button"
+        class="previous"
+        data-previous
+        aria-label={es ? 'Captura anterior' : 'Previous screenshot'}
+      >
+        <Icon name="arrow" />
+      </button>
+      <p class="carousel-counter" data-counter aria-live="polite" aria-atomic="true">
+        1 / {screenshots.length}
+      </p>
+      <button type="button" data-next aria-label={es ? 'Captura siguiente' : 'Next screenshot'}>
+        <Icon name="arrow" />
+      </button>
+    </div>
+    <div
+      class="carousel-dots"
+      role="group"
+      aria-label={es ? 'Elegir captura' : 'Choose screenshot'}
+    >
+      {screenshots.map((screenshot, index) => (
+        <button
+          type="button"
+          data-dot={index}
+          aria-label={`${es ? 'Ver captura' : 'View screenshot'} ${index + 1}: ${screenshot.caption}`}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          <span aria-hidden="true" />
+        </button>
+      ))}
+    </div>
+  </div>
+</screenshot-carousel>
+
+<script>
+  import '../lib/screenshot-carousel';
+</script>
+
+<style>
+  /* Hallmark · checked: 2026-11-13 · genre: modern-minimal (inferred) · theme: Lavender Working Directory · built: the project · redesign: polish · v2.0.0 */
+  /* Hallmark · review: screenshot mat uses a defined edge without a competing soft shadow; carousel controls keep instant focus, pressed and disabled feedback and explicit reduced motion. */
+
+  screenshot-carousel {
+    display: block;
+    min-width: 0;
+  }
+  .carousel-stage {
+    padding: var(--space-lg) var(--space-md);
+    background: var(--carousel-surface, var(--color-paper-2));
+    border: 1px solid var(--carousel-rule, var(--color-rule));
+    border-radius: var(--radius-card);
+  }
+  .carousel-viewport {
+    max-width: 24rem;
+    margin-inline: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    touch-action: pan-y pinch-zoom;
+  }
+  screenshot-carousel:not([data-ready]) .carousel-viewport {
+    touch-action: auto;
+  }
+  screenshot-carousel[data-ready] .carousel-viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+  .carousel-track {
+    display: flex;
+    align-items: start;
+  }
+  figure {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .screenshot-link {
+    display: block;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .screenshot-link:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -4px;
+  }
+  .screenshot-link :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding-inline: var(--space-2xs);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+  }
+  figcaption :global(svg) {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .carousel-controls {
+    max-width: 24rem;
+    margin: var(--space-md) auto 0;
+  }
+  .carousel-controls[hidden] {
+    display: none;
+  }
+  .carousel-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+  .carousel-counter {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-pill);
+    color: var(--color-accent);
+    background: var(--color-paper);
+    cursor: pointer;
+  }
+  button:not([aria-disabled='true']):active {
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+  }
+  button[aria-disabled='true'] {
+    color: var(--color-muted);
+    background: var(--color-paper-2);
+    border-color: var(--color-rule);
+    cursor: not-allowed;
+  }
+  .previous :global(svg) {
+    transform: rotate(180deg);
+  }
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+  }
+  .carousel-dots button {
+    border: 0;
+    background: transparent;
+  }
+  .carousel-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-muted);
+  }
+  .carousel-dots [aria-pressed='true'] span {
+    background: var(--color-accent);
+  }
+  @media (width > 47rem) {
+    screenshot-carousel {
+      max-width: 26rem;
+      margin-inline: auto;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .screenshot-link:hover {
+      border-color: var(--color-accent);
+    }
+    button:not([aria-disabled='true']):hover {
+      background: var(--color-paper-2);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+      transition: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    screenshot-carousel[data-ready] .carousel-track {
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+  }
+</style>

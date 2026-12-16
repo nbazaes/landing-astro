@@ -1,0 +1,35 @@
+---
+import Icon from '../Icon.astro';
+import { engineeringExamples } from '../../lib/engineering';
+import type { Locale } from '../../data/translations';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const examples = engineeringExamples(locale);
+---
+
+<section id="work" class="section container principles" aria-labelledby="work-title">
+  <div class="section-heading">
+    <h2 id="work-title">
+      {locale === 'es' ? 'Decisiones en proyectos reales' : 'Decisions in real projects'}
+    </h2>
+    <p>
+      {locale === 'es'
+        ? 'Arquitectura, infraestructura y decisiones técnicas aplicadas en producción.'
+        : 'Architecture, infrastructure, and technical choices applied in production.'}
+    </p>
+  </div>
+  <div class="principles-list" data-motion="enter">
+    {examples.map((item) => (
+      <div class="principle-row">
+        <h3>{item.title}</h3>
+        <p>{item.description}</p>
+        <a href={item.href}>
+          {item.label}
+          <Icon name="external" />
+        </a>
+      </div>
+    ))}
+  </div>
+</section>

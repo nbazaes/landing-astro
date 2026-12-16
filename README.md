@@ -88,3 +88,11 @@ npm run deploy:production
 ```
 
 El comando valida y compila antes de publicar `dist/` en el proyecto `landing-astro`, cuya rama de producción configurada en Cloudflare Pages es `master` (independientemente de la rama local). Dominio: `https://nbazaes.dev`. El despliegue incluye los cambios locales y los marca como tales; no crea commits ni ejecuta un push de Git.
+
+### Biografía
+
+El resumen del inicio, las páginas `/sobre-mi/` y `/en/about/` y el comando
+`about` de la terminal comparten el contenido de `src/content/biography/`.
+Mantener ambos idiomas actualizados. La titulación de INACAP está prevista
+para diciembre de 2026: cambiar su estado solo cuando se confirme.
+No añadir dirección particular ni teléfono al contenido público o sus metadatos.
