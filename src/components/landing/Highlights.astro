@@ -44,9 +44,9 @@ const items = [
 ---
 
 <section id="highlights" class="highlights container" aria-label={es ? 'Destacados' : 'Highlights'}>
-  <div class="highlights-grid" data-motion="enter">
+  <div class="highlights-grid" data-motion="enter" data-spotlight-group>
     {items.map((item) => (
-      <article class="highlight-card">
+      <article class="highlight-card" data-glow>
         <p class="highlight-meta">{item.meta}</p>
         <h2>{item.title}</h2>
         <p class="highlight-description">{item.description}</p>
@@ -64,6 +64,63 @@ const items = [
   </div>
 </section>
 
+<script>
+  const initSpotlightCards = () => {
+    if (
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const group = document.querySelector<HTMLElement>('[data-spotlight-group]');
+    if (!group || group.dataset.spotlightReady === 'true') return;
+    group.dataset.spotlightReady = 'true';
+
+    const cards = Array.from(group.querySelectorAll<HTMLElement>('[data-glow]'));
+    if (cards.length === 0) return;
+
+    let rafId = 0;
+    let pointerX = -9999;
+    let pointerY = -9999;
+
+    const update = () => {
+      rafId = 0;
+      const xp = window.innerWidth > 0 ? pointerX / window.innerWidth : 0;
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        const x = pointerX - rect.left;
+        const y = pointerY - rect.top;
+        card.style.setProperty('--x', `${x.toFixed(1)}px`);
+        card.style.setProperty('--y', `${y.toFixed(1)}px`);
+        card.style.setProperty('--xp', xp.toFixed(3));
+        card.style.setProperty('--glow-active', '1');
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    const onPointerLeave = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      for (const card of cards) {
+        card.style.setProperty('--glow-active', '0');
+      }
+    };
+
+    document.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  };
+
+  initSpotlightCards();
+</script>
+
 <style>
   .highlights {
     padding-block: var(--section-gap-s);
@@ -74,17 +131,97 @@ const items = [
     gap: var(--space-lg);
   }
   .highlight-card {
+    --glow-base: 274;
+    --glow-spread: 34;
+    --glow-hue: calc(var(--glow-base) + (var(--xp, 0.5) * var(--glow-spread)));
+    --glow-size: 260px;
+    --glow-border-size: 2px;
+    --glow-active: 0;
+
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
     padding: var(--space-lg);
     border: 1px solid var(--color-rule);
-    border-radius: var(--radius-card);
-    background: var(--color-paper-2);
-    transition:
-      border-color var(--dur-short) ease,
-      background-color var(--dur-short) ease;
+    border-radius: 16px;
+    background-color: var(--color-paper-2);
+    background-image: radial-gradient(
+      var(--glow-size) var(--glow-size) at var(--x, -999px) var(--y, -999px),
+      hsl(var(--glow-hue) 88% 72% / calc(0.13 * var(--glow-active))),
+      transparent 72%
+    );
+    box-shadow: 0 1rem 2rem -1.25rem oklch(4% 0.02 300 / 0.55);
+    transition: border-color var(--dur-short) ease;
   }
+
+  :root[data-theme='light'] .highlight-card {
+    background-image: radial-gradient(
+      var(--glow-size) var(--glow-size) at var(--x, -999px) var(--y, -999px),
+      hsl(var(--glow-hue) 78% 55% / calc(0.1 * var(--glow-active))),
+      transparent 72%
+    );
+    box-shadow: 0 0.75rem 1.75rem -1.25rem oklch(24% 0.06 300 / 0.14);
+  }
+
+  /* Masked luminous spotlight border (::before purple glow + ::after white specular rim) */
+  .highlight-card::before,
+  .highlight-card::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border: var(--glow-border-size) solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--glow-active);
+    transition: opacity 220ms ease;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) padding-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) padding-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  .highlight-card::before {
+    background: radial-gradient(
+      calc(var(--glow-size) * 0.85) calc(var(--glow-size) * 0.85) at var(--x, -999px)
+        var(--y, -999px),
+      hsl(var(--glow-hue) 95% 74% / 0.95),
+      transparent 100%
+    ) border-box;
+  }
+
+  .highlight-card::after {
+    background: radial-gradient(
+      calc(var(--glow-size) * 0.45) calc(var(--glow-size) * 0.45) at var(--x, -999px)
+        var(--y, -999px),
+      hsl(0 0% 100% / 0.7),
+      transparent 100%
+    ) border-box;
+  }
+
+  :root[data-theme='light'] .highlight-card::before {
+    background: radial-gradient(
+      calc(var(--glow-size) * 0.85) calc(var(--glow-size) * 0.85) at var(--x, -999px)
+        var(--y, -999px),
+      hsl(var(--glow-hue) 82% 52% / 0.85),
+      transparent 100%
+    ) border-box;
+  }
+
+  :root[data-theme='light'] .highlight-card::after {
+    background: radial-gradient(
+      calc(var(--glow-size) * 0.45) calc(var(--glow-size) * 0.45) at var(--x, -999px)
+        var(--y, -999px),
+      hsl(var(--glow-hue) 90% 68% / 0.55),
+      transparent 100%
+    ) border-box;
+  }
+
   .highlight-meta {
     font-family: var(--font-mono);
     font-size: 0.72rem;

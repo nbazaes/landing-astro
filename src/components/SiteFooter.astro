@@ -33,10 +33,34 @@ const c =
         privacy: 'Privacy',
         top: 'Back to top',
       };
+
+const VBW = 1271;
+const VBH = 599;
+const bars = 9;
+const colW = VBW / bars;
+const peak = 0.98;
+const valley = 0.55;
+
+// Gentle power-falloff bell curve (short edges, tallest center)
+const barHeights = Array.from({ length: bars }, (_, i) => {
+  const mid = (bars - 1) / 2;
+  const t = mid === 0 ? 0 : Math.abs(i - mid) / mid;
+  const eased = 1 - Math.pow(t, 1.24);
+  return peak * VBH * (valley + (1 - valley) * eased);
+});
+
+// Subtle obsidian-plum / muted violet palette (floor -> top, lowkey intensity)
+const stops = [
+  { offset: 0, color: '#140b24' },
+  { offset: 0.28, color: '#2e145e' },
+  { offset: 0.55, color: '#5b21b6' },
+  { offset: 0.78, color: '#8b5cf6' },
+  { offset: 1, color: '#a855f700' },
+];
 ---
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-content">
     <div class="footer-main">
       <div class="footer-identity">
         <a class="footer-name" href={localePath(locale)}>
@@ -131,16 +155,111 @@ const c =
       </a>
     </div>
   </div>
+
+  <div class="footer-glow-band" data-footer-glow aria-hidden="true">
+    <svg
+      class="footer-glow-svg"
+      viewBox={`0 0 ${VBW} ${VBH}`}
+      preserveAspectRatio="none"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="nb-footer-grad" x1="0" y1="1" x2="0" y2="0">
+          {stops.map((s) => <stop offset={s.offset} stop-color={s.color} />)}
+        </linearGradient>
+        <filter id="nb-footer-blur" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="15" />
+        </filter>
+      </defs>
+      {barHeights.map((barH, i) => (
+        <g filter="url(#nb-footer-blur)">
+          <rect
+            x={i * colW}
+            y={VBH - barH}
+            width={colW * 1.23}
+            height={barH}
+            fill="url(#nb-footer-grad)"
+          />
+        </g>
+      ))}
+    </svg>
+  </div>
 </footer>
+
+<script>
+  const initFooterGlow = () => {
+    const band = document.querySelector<HTMLElement>('[data-footer-glow]');
+    if (!band || band.dataset.footerGlowReady === 'true') return;
+    band.dataset.footerGlowReady = 'true';
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId = 0;
+
+    const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+    const update = () => {
+      rafId = 0;
+      if (reducedMotion.matches) {
+        band.style.transform = 'scaleY(1)';
+        return;
+      }
+      const h = band.offsetHeight || 1;
+      const left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      const t = clamp01((h - left) / h);
+      // t^1.5 <= t guarantees glow height never exceeds the empty bottom zone below footer links
+      const eased = Math.pow(t, 1.5);
+      band.style.transform = `scaleY(${eased.toFixed(4)})`;
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    reducedMotion.addEventListener('change', update);
+  };
+
+  initFooterGlow();
+</script>
 
 <style>
   .site-footer {
+    --footer-glow-h: clamp(96px, 18vh, 175px);
+    position: relative;
     padding-top: var(--space-xl);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-bottom: calc(var(--footer-glow-h) + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--color-rule);
     background: var(--color-paper);
     color: var(--color-muted);
     font-size: var(--text-sm);
+  }
+  .footer-content {
+    position: relative;
+    z-index: 2;
+  }
+  .footer-glow-band {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--footer-glow-h);
+    pointer-events: none;
+    z-index: 12;
+    opacity: 0.52;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    will-change: transform;
+  }
+  .footer-glow-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  :root[data-theme='light'] .footer-glow-band {
+    opacity: 0.36;
   }
   .footer-main {
     display: grid;
@@ -228,6 +347,9 @@ const c =
     }
   }
   @media (max-width: 47rem) {
+    .site-footer {
+      --footer-glow-h: clamp(76px, 14vh, 128px);
+    }
     .footer-main {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-lg);
@@ -240,6 +362,14 @@ const c =
     }
     .footer-top {
       margin-left: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-glow-band {
+      position: absolute;
+      z-index: 1;
+      transform: scaleY(1);
+      will-change: auto;
     }
   }
 </style>
