@@ -1,7 +1,7 @@
 {
   "title": "Sobre mí",
   "headline": "La curiosidad de siempre, convertida en profesión.",
-  "summary": "Soy Nicolás Bazaes, desarrollador Backend en Los Ángeles, Biobío. Llevo más de 5 años en ventas y soporte informático, y esa experiencia me ha enseñado a desarrollar pensando en quienes usan el software. Trabajo con Python, Django, Linux, Docker y bases de datos, y me ocupo de los servidores que mantienen mis aplicaciones funcionando.",
+  "summary": "Soy Nicolás Bazaes, egresado de Ingeniería en Informática (titulación en trámite) y desarrollador Backend en Los Ángeles, Biobío. Llevo más de 5 años en ventas y soporte informático, y esa experiencia me ha enseñado a desarrollar pensando en quienes usan el software. Trabajo con Python, Django, Linux, Docker y bases de datos, y me ocupo de los servidores que mantienen mis aplicaciones funcionando.",
   "more": "Más sobre mí",
   "story": [
     "Tuve mi primer computador a los cinco años. Desde entonces, experimentar con tecnología ha sido parte de mi vida: probar, cambiar configuraciones y descubrir cómo funcionan las cosas. No es solo mi trabajo; sigue siendo uno de mis hobbies, junto con los videojuegos y la música.",
@@ -39,7 +39,7 @@
     {
       "title": "Ingeniería en Informática",
       "institution": "Instituto Profesional INACAP · Los Ángeles, Biobío",
-      "period": "En curso · titulación prevista: diciembre de 2026",
+      "period": "Egresado · titulación en trámite",
       "detail": "Formación en desarrollo Full Stack, metodologías ágiles, cálculo diferencial e ingeniería de software."
     },
     {
@@ -52,6 +52,8 @@
   "credentialsTitle": "Certificaciones e idiomas",
   "credentials": [
     "AWS Cloud Foundations · AWS",
+    "Arquitectura Cloud · INACAP · diciembre de 2026",
+    "Innovación y Emprendimiento · INACAP · diciembre de 2026",
     "Desarrollador Full Stack · INACAP · mayo de 2025",
     "Desarrollo de aplicaciones básicas · INACAP",
     "Diseño y gestión de bases de datos · INACAP",

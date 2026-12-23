@@ -1,7 +1,7 @@
 {
   "title": "About me",
   "headline": "A lifelong curiosity, turned into a profession.",
-  "summary": "I’m Nicolás Bazaes, a Backend Developer based in Los Ángeles, Biobío, Chile. More than 5 years in sales and IT support have taught me to build with the people using the software in mind. I work with Python, Django, Linux, Docker, and databases, and I look after the servers that keep my applications running.",
+  "summary": "I’m Nicolás Bazaes, an Informatics Engineering graduate (degree conferral in progress) and Backend Developer based in Los Ángeles, Biobío, Chile. More than 5 years in sales and IT support have taught me to build with the people using the software in mind. I work with Python, Django, Linux, Docker, and databases, and I look after the servers that keep my applications running.",
   "more": "More about me",
   "story": [
     "I got my first computer when I was five. Ever since, experimenting with technology has been part of my life: trying things out, changing settings, and discovering how things work. It is more than my job; it is still one of my hobbies, alongside video games and music.",
@@ -39,7 +39,7 @@
     {
       "title": "Informatics Engineering",
       "institution": "Instituto Profesional INACAP · Los Ángeles, Biobío",
-      "period": "In progress · expected completion: December 2026",
+      "period": "Graduated · degree conferral in progress",
       "detail": "Coursework in Full Stack development, agile methodologies, differential calculus, and software engineering."
     },
     {
@@ -52,6 +52,8 @@
   "credentialsTitle": "Certifications and languages",
   "credentials": [
     "AWS Cloud Foundations · AWS",
+    "Cloud Architecture · INACAP · December 2026",
+    "Innovation and Entrepreneurship · INACAP · December 2026",
     "Full Stack Developer · INACAP · May 2025",
     "Basic application development · INACAP",
     "Database design and management · INACAP",
