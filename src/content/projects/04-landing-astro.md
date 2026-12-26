@@ -3,7 +3,7 @@ name: 'landing-astro'
 displayName:
   es: 'Esta web'
   en: 'This website'
-order: 5
+order: 6
 iconName: 'terminal'
 githubUrl: 'https://github.com/nbazaes/landing-astro'
 demoUrl: 'https://nbazaes.dev'

@@ -21,8 +21,8 @@ const projects = hobbyProjects[locale].map((project) => ({
   categoryParts: project.category.split(' · '),
 }));
 const description = es
-  ? 'Apps pequeñas para necesidades cotidianas. Explora FamilyApp y Asistente de cocina IA, proyectos personales de Nicolás Bazaes.'
-  : 'Small apps for everyday needs. Explore FamilyApp and AI Cooking Assistant, personal projects by Nicolás Bazaes.';
+  ? 'Apps pequeñas para necesidades cotidianas. Explora FamilyApp, un proyecto personal de Nicolás Bazaes.'
+  : 'Small apps for everyday needs. Explore FamilyApp, a personal project by Nicolás Bazaes.';
 ---
 
 <Layout locale={locale} hobbyPage title={`${title} | ${profile.name}`} description={description}>
@@ -42,20 +42,22 @@ const description = es
         <div class="hobby-intro">
           <p class="statement">
             {es
-              ? 'Apps personales para organizar la casa y cocinar con lo que tienes.'
-              : 'Personal apps for organizing your home and cooking with what you have.'}
+              ? 'Apps personales para organizar el día a día en casa.'
+              : 'Personal apps built to keep everyday home life organized.'}
           </p>
         </div>
       </div>
-      <nav class="app-index" aria-label={es ? 'Apps en esta página' : 'Apps on this page'}>
-        {projects.map((project) => (
-          <a href={`#${project.id}`}>
-            <Image src={project.icon} alt="" width={40} height={40} />
-            <span>{project.name}</span>
-            <Icon name="arrow" />
-          </a>
-        ))}
-      </nav>
+      {projects.length > 1 && (
+        <nav class="app-index" aria-label={es ? 'Apps en esta página' : 'Apps on this page'}>
+          {projects.map((project) => (
+            <a href={`#${project.id}`}>
+              <Image src={project.icon} alt="" width={40} height={40} />
+              <span>{project.name}</span>
+              <Icon name="arrow" />
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
     <div class="hobby-list">
       {projects.map((project) => (
@@ -262,9 +264,6 @@ const description = es
     border-top: 1px solid var(--color-rule);
     padding-block: var(--space-2xl);
     scroll-margin-top: var(--space-xl);
-  }
-  .hobby-project[data-app='asistente-cocina'] {
-    --app-tint: var(--color-hobby-cooking-tint);
   }
   .project-summary {
     grid-area: summary;

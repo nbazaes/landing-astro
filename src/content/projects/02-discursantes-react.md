@@ -1,7 +1,7 @@
 ---
 name: 'discursantes_react'
 displayName: 'Registro de agendas'
-order: 3
+order: 4
 iconName: 'groups'
 githubUrl: 'https://github.com/nbazaes/discursantes_react'
 tags:
